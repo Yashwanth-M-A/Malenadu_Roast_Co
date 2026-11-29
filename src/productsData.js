@@ -382,6 +382,7 @@ export const DEFAULT_TEA_PRODUCTS = [
     image: '/assets/images/kelagur_tea_front.jpg',
     images: [
       '/assets/images/kelagur_tea_front.jpg',
+      '/assets/images/tea_glass_pot_showcase.webp',
       '/assets/images/kelagur_tea_back.jpg'
     ],
     variants: [
@@ -537,7 +538,7 @@ const filter250g = (variants, isPepperOrTea = false) => {
   return variants.filter(v => (v.weight || '').trim() !== '250g');
 };
 
-const DATA_VERSION = 'v14_kelagur_tea_section';
+const DATA_VERSION = 'v15_kelagur_tea_glass_pot';
 
 // Helper: Merge rich specs & faqs into stored items, ensuring roaster specs are strictly authoritative
 const mergeProductMetadata = (storedList, defaultList, categoryKey = '') => {
