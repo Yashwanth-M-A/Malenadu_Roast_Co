@@ -6,7 +6,7 @@ export const CommercialPartnershipTeaser = ({ onOpenPartnership }) => {
     <section 
       id="partner-with-us" 
       style={{ 
-        padding: 'clamp(2rem, 3.5vw, 3rem) 16px', 
+        padding: 'clamp(1.5rem, 2.8vw, 2.4rem) 16px', 
         background: '#160A04',
         position: 'relative',
         overflow: 'hidden'

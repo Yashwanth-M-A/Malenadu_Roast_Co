@@ -13131,7 +13131,7 @@ const App = () => {
           ARAKU-STYLE UNIFIED STORE SECTION (Coffee | Pepper | Combos)
           Reduces vertical scrolling and provides one-click segmented tabs
          ============================================================ */}
-          <section id="products" className="section bg-cream section-padded" style={{ position: 'relative', scrollMarginTop: '80px' }}>
+          <section id="products" className="section bg-cream" style={{ position: 'relative', scrollMarginTop: '80px' }}>
             {/* Invisible anchor points for existing navbar & external links */}
             <span id="coffee" style={{ position: 'absolute', top: '-90px' }} />
             <span id="tea" style={{ position: 'absolute', top: '-90px' }} />
@@ -13199,7 +13199,7 @@ const App = () => {
               </div>
 
               {/* Dynamic Section Heading */}
-              <div className="section-head text-center" style={{ marginBottom: activeCategory === 'combos' ? '2rem' : '2.5rem' }}>
+              <div className="section-head text-center" style={{ marginBottom: '1.4rem' }}>
                 <h2 className="section-title">
                   {activeCategory === 'coffee' && 'Malenadu Premium Coffee Collection'}
                   {activeCategory === 'tea' && 'Kelagur Garden Fresh Tea Collection'}
@@ -13284,13 +13284,13 @@ const App = () => {
           <CoffeeInfoSection onImageClick={setFullscreenImage} />
 
           {/* ——— Customer Reviews Section ——— */}
-          <section id="reviews" className="reviews-section-wrap section-padded" style={{ background: '#FAF8F5', position: 'relative', overflow: 'hidden', borderTop: '1px solid rgba(0, 0, 0, 0.05)' }}>
+          <section id="reviews" className="reviews-section-wrap" style={{ background: '#FAF8F5', position: 'relative', overflow: 'hidden', borderTop: '1px solid rgba(0, 0, 0, 0.05)' }}>
             {/* Ambient Glows */}
             <div style={{ position: 'absolute', top: '20%', left: '10%', width: '300px', height: '300px', background: 'radial-gradient(circle, rgba(200, 147, 90, 0.08) 0%, transparent 70%)', pointerEvents: 'none' }} />
             <div style={{ position: 'absolute', bottom: '10%', right: '10%', width: '400px', height: '400px', background: 'radial-gradient(circle, rgba(37, 211, 102, 0.05) 0%, transparent 70%)', pointerEvents: 'none' }} />
 
             <div className="container">
-              <div className="section-head text-center" style={{ marginBottom: '3.5rem' }}>
+              <div className="section-head text-center" style={{ marginBottom: '2rem' }}>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '12px', marginBottom: '1.2rem' }}>
                   <div style={{ width: '30px', height: '1px', background: 'var(--c-gold)' }} />
                   <span style={{ color: 'var(--c-gold)', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '4px', textTransform: 'uppercase', fontFamily: 'Inter, sans-serif' }}>
