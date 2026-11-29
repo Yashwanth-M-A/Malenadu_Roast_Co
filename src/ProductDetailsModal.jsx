@@ -114,6 +114,7 @@ export const ProductDetailsModal = ({ product, isOpen, onClose, onAddToCart, onB
   };
 
   const isCoffee = product.category === 'coffee' || (!product.category && product.specs?.roast);
+  const isTea = product.category === 'tea';
   const isPepper = product.category === 'pepper';
   const isCombo = product.category === 'combos';
 
@@ -365,7 +366,7 @@ export const ProductDetailsModal = ({ product, isOpen, onClose, onAddToCart, onB
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '6px', flexWrap: 'wrap' }}>
                 <span style={{ fontSize: '0.74rem', textTransform: 'uppercase', letterSpacing: '1.5px', color: '#8c6239', fontWeight: 700 }}>
-                  {isCoffee ? 'Artisanal Single-Estate Filter Coffee' : isPepper ? 'Tellicherry Bold Whole Spice' : 'Signature Estate Pairing'}
+                  {isCoffee ? 'Artisanal Single-Estate Filter Coffee' : isTea ? 'Garden Fresh Estate Tea' : isPepper ? 'Tellicherry Bold Whole Spice' : 'Signature Estate Pairing'}
                 </span>
 
                 {product.badge && (

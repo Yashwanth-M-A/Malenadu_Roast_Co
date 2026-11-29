@@ -368,6 +368,85 @@ export const DEFAULT_PEPPER_PRODUCTS = [
   outOfStock: p.outOfStock !== undefined ? p.outOfStock : false
 }));
 
+export const DEFAULT_TEA_PRODUCTS = [
+  {
+    id: 21,
+    name: 'Kelagur Tea',
+    price: '399',
+    weight: '1kg (4 × 250g)',
+    description: 'The Taste of Tradition. The Freshness of Kelagur.',
+    details: 'Experience Kelagur Tea, brought to you by the legendary Kelagur Tea Estate in Javali, Chikkamagaluru. Garden Fresh Tea represents our estate\'s heritage identity, offering a deeply refreshing, aromatic, and invigorating tea experience for your everyday moments.',
+    rating: 4.9,
+    reviews: 142,
+    badge: '1kg Estate Pack (4 × 250g)',
+    image: '/assets/images/kelagur_tea_front.jpg',
+    images: [
+      '/assets/images/kelagur_tea_front.jpg',
+      '/assets/images/kelagur_tea_back.jpg'
+    ],
+    variants: [
+      { weight: '1kg (4 × 250g)', price: '399', image: '/assets/images/kelagur_tea_front.jpg', backImage: '/assets/images/kelagur_tea_back.jpg' },
+      { weight: '2kg (8 × 250g)', price: '789', image: '/assets/images/kelagur_tea_front.jpg', backImage: '/assets/images/kelagur_tea_back.jpg' }
+    ],
+    specs: {
+      brand: 'Kelagur Tea',
+      productName: 'Garden Fresh Tea',
+      productType: 'Garden Fresh Black Tea',
+      estate: 'Kelagur Tea Estate (Est. 1927)',
+      manufacturer: 'Divyan Bahadur S.L. Mathias & Sons',
+      location: 'Javali P.O., Chikkamagaluru Dist., Karnataka – 577122',
+      elevation: '3,200ft – 3,800ft MSL (Western Ghats High Slopes)',
+      harvest: 'Fresh Estate Flush — Handpicked & Carefully Processed',
+      flavorNotes: 'Brisk Malt, Fragrant High-Grown Aroma, Golden Amber Cup',
+      packaging: 'Individually Sealed 250g Freshness Pouches (4 Packs per 1kg Order)',
+      shelfLife: '12 Months from Packaging',
+      fssaiLicense: '11214310000040',
+      boardRegistration: 'RC 712'
+    },
+    whySpecial: 'Harvested from the scenic Kelagur Tea Estate in Javali, Chikkamagaluru, founded in 1927 by S.L. Mathias & Sons. Renowned for its rich heritage, clean Western Ghats soil, and unhurried natural curing, Kelagur Garden Fresh Tea delivers a brisk, deeply flavorful decoction that blends beautifully with hot milk or as a clear golden black tea.',
+    brewingGuide: {
+      title: 'Traditional Kadak Chai & Refreshing Black Tea',
+      equipment: 'Chai Pot / Pan & Fine Strainer',
+      ratio: '1 teaspoon (approx. 2.5g–3g) per 150ml cup',
+      brewTime: '3–5 minutes boiling/steeping',
+      steps: [
+        'For Traditional Kadak Chai: Combine 1/2 cup water and 1/2 cup fresh boiled milk in a saucepan.',
+        'Add 1 teaspoon of Kelagur Garden Fresh Tea and sugar to taste (crushed cardamom or ginger optional).',
+        'Bring to a rolling boil over medium heat for 2 to 3 minutes until rich golden amber.',
+        'Strain through a fine mesh strainer directly into your cup and serve piping hot.',
+        'For Golden Black Tea / Lemon Tea: Boil 150ml water, turn off heat, add 1 teaspoon Kelagur Tea, steep 3 minutes covered, strain and add lemon or honey.'
+      ]
+    },
+    faqs: [
+      {
+        q: 'What is the minimum quantity I can order?',
+        a: 'The minimum order quantity is 1kg (delivered as four factory-sealed 250g aroma pouches for ₹399). This guarantees maximum freshness as each 250g pouch remains airtight until you open it.'
+      },
+      {
+        q: 'Is this authentic Kelagur Tea from Chikkamagaluru?',
+        a: 'Yes, 100% authentic. It is manufactured and packed by Divyan Bahadur S.L. Mathias & Sons at the Kelagur Tea Estate, Javali, Chikkamagaluru, Karnataka – 577122 (FSSAI Lic. No. 11214310000040).'
+      },
+      {
+        q: 'Can this tea be brewed with milk or without milk?',
+        a: 'Both! Its brisk strength and malt character make it exceptional for traditional Indian milk tea (kadak chai), while its fragrant aroma produces a clean, crisp cup when served black with lemon or honey.'
+      },
+      {
+        q: 'How long does the tea stay fresh?',
+        a: 'It has a 12-month shelf life from packaging date. Because your 1kg order is split across four 250g pouches, you only open what you consume.'
+      },
+      {
+        q: 'What are the delivery charges for Kelagur Tea?',
+        a: 'Standard courier delivery applies: ₹44 within Karnataka and ₹84 for all other states across India via express courier.'
+      }
+    ]
+  }
+].map(p => ({
+  ...p,
+  category: 'tea',
+  stock: p.stock !== undefined ? p.stock : 50,
+  outOfStock: p.outOfStock !== undefined ? p.outOfStock : false
+}));
+
 export const DEFAULT_COMBO_PRODUCTS = [
   {
     id: 6,
@@ -451,36 +530,36 @@ const safeStorage = {
   setItem: (k, v) => { if (typeof window !== 'undefined' && window.localStorage) window.localStorage.setItem(k, v); }
 };
 
-// Helper: Filter out 250g variants (Only for Coffee products; Pepper MUST retain 250g)
-const filter250g = (variants, isPepper = false) => {
+// Helper: Filter out 250g variants (Only for Coffee products; Pepper and Tea MUST retain their weights)
+const filter250g = (variants, isPepperOrTea = false) => {
   if (!Array.isArray(variants)) return [];
-  if (isPepper) return variants;
+  if (isPepperOrTea) return variants;
   return variants.filter(v => (v.weight || '').trim() !== '250g');
 };
 
-const DATA_VERSION = 'v13_pepper_pricing_update';
+const DATA_VERSION = 'v14_kelagur_tea_section';
 
 // Helper: Merge rich specs & faqs into stored items, ensuring roaster specs are strictly authoritative
 const mergeProductMetadata = (storedList, defaultList, categoryKey = '') => {
-  const isPepperCategory = categoryKey === 'pepper';
+  const isPepperOrTeaCategory = categoryKey === 'pepper' || categoryKey === 'tea';
   if (!Array.isArray(storedList)) {
     return defaultList.map(d => {
-      const isPep = isPepperCategory || (d.category === 'pepper') || (d.name || '').toLowerCase().includes('pepper');
-      return { ...d, variants: filter250g(d.variants, isPep) };
+      const isSpecial = isPepperOrTeaCategory || (d.category === 'pepper' || d.category === 'tea');
+      return { ...d, variants: filter250g(d.variants, isSpecial) };
     });
   }
   const sanitizedStored = storedList.filter(item => item && String(item.id) !== '99' && !String(item.name || '').includes('Payment Verification'));
   const merged = sanitizedStored.map(item => {
     const defaultMatch = defaultList.find(d => String(d.id) === String(item.id) || d.name === item.name);
-    const isPep = isPepperCategory || (item.category === 'pepper') || (item.name || '').toLowerCase().includes('pepper') || (defaultMatch && ((defaultMatch.category === 'pepper') || (defaultMatch.name || '').toLowerCase().includes('pepper')));
+    const isSpecial = isPepperOrTeaCategory || (item.category === 'pepper' || item.category === 'tea') || (defaultMatch && (defaultMatch.category === 'pepper' || defaultMatch.category === 'tea'));
     if (!defaultMatch) {
       return {
         ...item,
-        variants: filter250g(item.variants || [], isPep)
+        variants: filter250g(item.variants || [], isSpecial)
       };
     }
     // For estate products, roaster specs, badge, and ratio take strict precedence
-    const cleanVariants = filter250g(defaultMatch.variants || item.variants || [], isPep);
+    const cleanVariants = filter250g(defaultMatch.variants || item.variants || [], isSpecial);
     return {
       ...defaultMatch,
       ...item,
@@ -506,8 +585,8 @@ const mergeProductMetadata = (storedList, defaultList, categoryKey = '') => {
   defaultList.forEach(d => {
     const exists = merged.some(m => String(m.id) === String(d.id) || m.name === d.name);
     if (!exists) {
-      const isPep = isPepperCategory || (d.category === 'pepper') || (d.name || '').toLowerCase().includes('pepper');
-      merged.push({ ...d, variants: filter250g(d.variants, isPep) });
+      const isSpecial = isPepperOrTeaCategory || (d.category === 'pepper' || d.category === 'tea');
+      merged.push({ ...d, variants: filter250g(d.variants, isSpecial) });
     }
   });
 
@@ -525,6 +604,7 @@ export const getStoredProducts = () => {
       if (parsed && Array.isArray(parsed.coffee) && Array.isArray(parsed.pepper) && Array.isArray(parsed.combos)) {
         return {
           coffee: mergeProductMetadata(parsed.coffee, DEFAULT_COFFEE_PRODUCTS, 'coffee'),
+          tea: mergeProductMetadata(parsed.tea, DEFAULT_TEA_PRODUCTS, 'tea'),
           pepper: mergeProductMetadata(parsed.pepper, DEFAULT_PEPPER_PRODUCTS, 'pepper'),
           combos: mergeProductMetadata(parsed.combos, DEFAULT_COMBO_PRODUCTS, 'combos')
         };
@@ -537,6 +617,7 @@ export const getStoredProducts = () => {
   // When version is outdated or first load, load authoritative roaster catalog and persist
   const initial = {
     coffee: DEFAULT_COFFEE_PRODUCTS,
+    tea: DEFAULT_TEA_PRODUCTS,
     pepper: DEFAULT_PEPPER_PRODUCTS,
     combos: DEFAULT_COMBO_PRODUCTS
   };
@@ -564,7 +645,7 @@ export const saveStoredProducts = (products) => {
 // Add a new product to a category
 export const addStoreProduct = (category, productData) => {
   const current = getStoredProducts();
-  const catKey = category === 'pepper' ? 'pepper' : category === 'combos' ? 'combos' : 'coffee';
+  const catKey = category === 'pepper' ? 'pepper' : category === 'tea' ? 'tea' : category === 'combos' ? 'combos' : 'coffee';
   
   const newProduct = {
     id: 'prod_' + Date.now(),
@@ -580,8 +661,7 @@ export const addStoreProduct = (category, productData) => {
     outOfStock: Boolean(productData.outOfStock),
     category: catKey,
     variants: productData.variants && productData.variants.length > 0 ? productData.variants : [
-      { weight: '500g', price: productData.price || '469', image: productData.image || '/assets/images/coffee_pack_new.webp' },
-      { weight: '1kg', price: String(Math.round(Number(productData.price || 469) * 1.85)), image: productData.image || '/assets/images/coffee_pack_new.webp' }
+      { weight: '1kg (4 × 250g)', price: productData.price || '399', image: productData.image || '/assets/images/kelagur_tea_front.jpg' }
     ]
   };
 
@@ -593,7 +673,7 @@ export const addStoreProduct = (category, productData) => {
 // Update an existing product (stock, outOfStock, price, etc.)
 export const updateStoreProduct = (category, productId, updates) => {
   const current = getStoredProducts();
-  const catKey = category === 'pepper' ? 'pepper' : category === 'combos' ? 'combos' : 'coffee';
+  const catKey = category === 'pepper' ? 'pepper' : category === 'tea' ? 'tea' : category === 'combos' ? 'combos' : 'coffee';
 
   current[catKey] = current[catKey].map(p => {
     if (String(p.id) === String(productId)) {
@@ -609,7 +689,7 @@ export const updateStoreProduct = (category, productId, updates) => {
 // Toggle In Stock / Out of Stock
 export const toggleStoreProductStock = (category, productId) => {
   const current = getStoredProducts();
-  const catKey = category === 'pepper' ? 'pepper' : category === 'combos' ? 'combos' : 'coffee';
+  const catKey = category === 'pepper' ? 'pepper' : category === 'tea' ? 'tea' : category === 'combos' ? 'combos' : 'coffee';
 
   current[catKey] = current[catKey].map(p => {
     if (String(p.id) === String(productId)) {
@@ -630,7 +710,7 @@ export const toggleStoreProductStock = (category, productId) => {
 // Update stock quantity
 export const updateStoreProductQty = (category, productId, newQty) => {
   const current = getStoredProducts();
-  const catKey = category === 'pepper' ? 'pepper' : category === 'combos' ? 'combos' : 'coffee';
+  const catKey = category === 'pepper' ? 'pepper' : category === 'tea' ? 'tea' : category === 'combos' ? 'combos' : 'coffee';
   const qtyNum = Math.max(0, parseInt(newQty, 10) || 0);
 
   current[catKey] = current[catKey].map(p => {
@@ -651,7 +731,7 @@ export const updateStoreProductQty = (category, productId, newQty) => {
 // Delete a product permanently
 export const deleteStoreProduct = (category, productId) => {
   const current = getStoredProducts();
-  const catKey = category === 'pepper' ? 'pepper' : category === 'combos' ? 'combos' : 'coffee';
+  const catKey = category === 'pepper' ? 'pepper' : category === 'tea' ? 'tea' : category === 'combos' ? 'combos' : 'coffee';
 
   current[catKey] = current[catKey].filter(p => String(p.id) !== String(productId));
   saveStoredProducts(current);

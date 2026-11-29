@@ -129,7 +129,8 @@ export default async function handler(req, res) {
     const rowTotal = (price * qty).toFixed(2);
     const rowTaxable = (parseFloat(rowTotal) / 1.05).toFixed(2);
     const isPepper = (item.name || '').toLowerCase().includes('pepper');
-    const hsn = isPepper ? '0904' : '0901';
+    const isTea = (item.name || '').toLowerCase().includes('tea');
+    const hsn = isPepper ? '0904' : (isTea ? '0902' : '0901');
     const weightLabel = item.weight ? item.weight : (item.name.includes('(') ? '' : '500g');
 
     return `

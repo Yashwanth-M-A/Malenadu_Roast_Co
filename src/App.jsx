@@ -145,7 +145,9 @@ const Header = ({
     const query = searchQuery.toLowerCase().trim();
     let targetSection = null;
 
-    if (query.includes('coffee') || query.includes('arabica') || query.includes('bean') || query.includes('roast') || query.includes('powder') || query.includes('chicory') || query.includes('blend')) {
+    if (query.includes('tea') || query.includes('kelagur') || query.includes('kelgur') || query.includes('chai') || query.includes('leaf') || query.includes('leaves')) {
+      targetSection = 'tea';
+    } else if (query.includes('coffee') || query.includes('arabica') || query.includes('bean') || query.includes('roast') || query.includes('powder') || query.includes('chicory') || query.includes('blend')) {
       targetSection = 'coffee';
     } else if (query.includes('pepper') || query.includes('black pepper') || query.includes('spice') || query.includes('menasu') || query.includes('black')) {
       targetSection = 'pepper';
@@ -232,6 +234,7 @@ const Header = ({
           <nav className={`nav-links ${mobileMenuOpen ? 'active' : ''}`}>
             <a href="#home" onClick={(e) => handleNavClick(e, '#home')}>Home</a>
             <a href="#coffee" onClick={(e) => handleNavClick(e, '#coffee')}>Coffee</a>
+            <a href="#tea" onClick={(e) => handleNavClick(e, '#tea')}>Tea</a>
             <a href="#pepper" onClick={(e) => handleNavClick(e, '#pepper')}>Pepper</a>
             <a href="#process" onClick={(e) => handleNavClick(e, '#process')}>Our Origins</a>
             <a href="#story" onClick={(e) => handleNavClick(e, '#story')}>Story</a>
@@ -1013,10 +1016,10 @@ const ProductCard = ({ product, onBuyNow, hideBuyNow, onAddToCart, onImageClick,
   };
 
   // Derive genuine roast / tasting notes without any emojis
-  const notesText = product.specs?.flavorNotes
-    || (product.category === 'pepper' ? 'Piquant Heat · Woody Citrus Aroma' : 'Dark Cocoa · Roasted Hazelnut · Caramel Crema');
+  const notesText = product.specs?.flavorNotes || product.specs?.aromaFlavor
+    || (product.category === 'tea' ? 'Brisk Malt · Fragrant High-Grown Aroma · Golden Amber Cup' : (product.category === 'pepper' ? 'Piquant Heat · Woody Citrus Aroma' : 'Dark Cocoa · Roasted Hazelnut · Caramel Crema'));
 
-  const blendOrGrade = product.specs?.blend || product.specs?.grade || (product.category === 'pepper' ? 'Tellicherry Bold (TGSEB)' : 'Single-Estate Coffee');
+  const blendOrGrade = product.specs?.blend || product.specs?.grade || product.specs?.productType || (product.category === 'tea' ? 'Garden Fresh Estate Tea' : (product.category === 'pepper' ? 'Tellicherry Bold (TGSEB)' : 'Single-Estate Coffee'));
 
   return (
     <div style={{ height: '100%', width: '100%' }}>
@@ -4039,6 +4042,7 @@ const ProfileModal = ({ isOpen, onClose, currentUser, onLogout, onOpenAdmin, onA
         if (Array.isArray(data)) return data;
         return [
           ...(Array.isArray(data.coffee) ? data.coffee : []),
+          ...(Array.isArray(data.tea) ? data.tea : []),
           ...(Array.isArray(data.pepper) ? data.pepper : []),
           ...(Array.isArray(data.combos) ? data.combos : [])
         ];
@@ -4060,6 +4064,9 @@ const ProfileModal = ({ isOpen, onClose, currentUser, onLogout, onOpenAdmin, onA
     // Smart mapping to highest-resolution packaging asset
     if (itemName.includes('signature bean') || itemName.includes('whole roasted') || itemName.includes('whole bean') || itemName.includes('signature beans')) {
       return '/assets/images/signature_beans_front.jpg';
+    }
+    if (itemName.includes('tea') || itemName.includes('kelagur') || itemName.includes('kelgur')) {
+      return '/assets/images/kelagur_tea_front.jpg';
     }
     if (itemName.includes('pepper') || itemName.includes('black pepper')) {
       return '/assets/images/pepper_reserve_front.jpg';
@@ -10541,7 +10548,7 @@ const PromotionalCarousel = () => {
 };
 
 
-const OrderPage = ({ onBack, coffeeProducts, pepperProducts, onAddToCart, onBuyNow, onOpenDetails, onImageClick, onShareProduct }) => {
+const OrderPage = ({ onBack, coffeeProducts, teaProducts = [], pepperProducts, onAddToCart, onBuyNow, onOpenDetails, onImageClick, onShareProduct }) => {
   const [expandedSection, setExpandedSection] = useState(null);
 
   const handleOrderScroll = () => {
@@ -10652,6 +10659,21 @@ const OrderPage = ({ onBack, coffeeProducts, pepperProducts, onAddToCart, onBuyN
           </button>
 
           <button
+            onClick={() => setExpandedSection(prev => prev === 'tea' ? null : 'tea')}
+            style={{
+              display: 'flex', alignItems: 'center', gap: '8px',
+              padding: '1rem 2rem', borderRadius: '30px',
+              background: expandedSection === 'tea' ? 'var(--c-gold)' : 'transparent',
+              color: expandedSection === 'tea' ? 'var(--c-dark-brown)' : 'var(--c-gold)',
+              border: '2px solid var(--c-gold)',
+              fontSize: '1rem', fontWeight: 600, letterSpacing: '1px', textTransform: 'uppercase',
+              cursor: 'pointer', transition: 'all 0.3s'
+            }}
+          >
+            Tea Products {expandedSection === 'tea' ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
+          </button>
+
+          <button
             onClick={() => setExpandedSection(prev => prev === 'pepper' ? null : 'pepper')}
             style={{
               display: 'flex', alignItems: 'center', gap: '8px',
@@ -10680,6 +10702,33 @@ const OrderPage = ({ onBack, coffeeProducts, pepperProducts, onAddToCart, onBuyN
             >
               <div className={`products-grid ${coffeeProducts.length === 1 ? 'single-item' : ''}`} style={{ paddingTop: '1rem' }}>
                 {coffeeProducts.map(product => (
+                  <ProductCard
+                    key={product.id}
+                    product={product}
+                    onAddToCart={onAddToCart}
+                    onBuyNow={onBuyNow}
+                    isWishlisted={false}
+                    onToggleWishlist={() => { }}
+                    onImageClick={onImageClick}
+                    onOpenDetails={onOpenDetails}
+                    onShareProduct={onShareProduct}
+                  />
+                ))}
+              </div>
+            </motion.div>
+          )}
+
+          {expandedSection === 'tea' && (
+            <motion.div
+              key="tea"
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.4 }}
+              style={{ overflow: 'hidden', marginBottom: '4rem' }}
+            >
+              <div className={`products-grid ${teaProducts.length === 1 ? 'single-item' : ''}`} style={{ paddingTop: '1rem' }}>
+                {teaProducts.map(product => (
                   <ProductCard
                     key={product.id}
                     product={product}
@@ -11939,10 +11988,12 @@ const PowderSprinkleEffect = ({ type }) => {
   const coffeeColors = ['#231206', '#3D1A08', '#54280C', '#6E3814', '#8C4B1E', '#B36629', '#D9914E'];
   // Pepper: tellicherry black peppercorn core, charcoal flakes, and stone ash flecks
   const pepperColors = ['#100F0E', '#1D1B19', '#2E2A27', '#423D38', '#5A544E', '#7A736B', '#9E978F'];
+  // Tea: fresh estate emerald green, copper oxidation amber, and rich golden brown tea leaf flecks
+  const teaColors = ['#1C331E', '#2B4D2E', '#3D6B42', '#6B4423', '#8C5A2B', '#A87038', '#C48C4D'];
   // Combos: freshly roasted coffee grounds + tellicherry crushed pepper mixture
   const comboColors = ['#231206', '#100F0E', '#54280C', '#2E2A27', '#8C4B1E', '#5A544E', '#D9914E', '#1D1B19'];
 
-  const colors = type === 'coffee' ? coffeeColors : type === 'pepper' ? pepperColors : comboColors;
+  const colors = type === 'coffee' ? coffeeColors : (type === 'tea' ? teaColors : (type === 'pepper' ? pepperColors : comboColors));
 
   // 38 organic powder particles distributed around circumference
   const particles = [
@@ -12323,6 +12374,7 @@ const App = () => {
           const data = typeof getStoredProducts === 'function' ? getStoredProducts() : null;
           const allProducts = data ? (Array.isArray(data) ? data : [
             ...(Array.isArray(data.coffee) ? data.coffee : []),
+            ...(Array.isArray(data.tea) ? data.tea : []),
             ...(Array.isArray(data.pepper) ? data.pepper : []),
             ...(Array.isArray(data.combos) ? data.combos : [])
           ]) : [];
@@ -12347,6 +12399,7 @@ const App = () => {
           const data = typeof getStoredProducts === 'function' ? getStoredProducts() : null;
           const allProducts = data ? (Array.isArray(data) ? data : [
             ...(Array.isArray(data.coffee) ? data.coffee : []),
+            ...(Array.isArray(data.tea) ? data.tea : []),
             ...(Array.isArray(data.pepper) ? data.pepper : []),
             ...(Array.isArray(data.combos) ? data.combos : [])
           ]) : [];
@@ -12541,11 +12594,11 @@ const App = () => {
   const [storeInventory, setStoreInventory] = useState(getStoredProducts);
   const [activeCategory, setActiveCategory] = useState('coffee');
 
-  // Sync hash navigation (#coffee, #pepper, #combos)
+  // Sync hash navigation (#coffee, #tea, #pepper, #combos)
   useEffect(() => {
     const syncHashCategory = () => {
       const h = (window.location.hash || '').replace('#', '').toLowerCase();
-      if (['coffee', 'pepper', 'combos'].includes(h)) {
+      if (['coffee', 'tea', 'pepper', 'combos'].includes(h)) {
         setActiveCategory(h);
       }
     };
@@ -12554,6 +12607,7 @@ const App = () => {
     return () => window.removeEventListener('hashchange', syncHashCategory);
   }, []);
   const coffeeProducts = storeInventory.coffee || [];
+  const teaProducts = storeInventory.tea || [];
   const pepperProducts = storeInventory.pepper || [];
   const comboProducts = storeInventory.combos || [];
 
@@ -12985,6 +13039,7 @@ const App = () => {
         <OrderPage
           onBack={() => { setCurrentPage('home'); window.location.hash = ''; window.scrollTo(0, 0); }}
           coffeeProducts={coffeeProducts}
+          teaProducts={teaProducts}
           pepperProducts={pepperProducts}
           onAddToCart={handleAddToCart}
           onBuyNow={handleBuyNow}
@@ -13044,6 +13099,7 @@ const App = () => {
           <section id="products" className="section bg-cream section-padded" style={{ position: 'relative', scrollMarginTop: '80px' }}>
             {/* Invisible anchor points for existing navbar & external links */}
             <span id="coffee" style={{ position: 'absolute', top: '-90px' }} />
+            <span id="tea" style={{ position: 'absolute', top: '-90px' }} />
             <span id="pepper" style={{ position: 'absolute', top: '-90px' }} />
             <span id="combos" style={{ position: 'absolute', top: '-90px' }} />
 
@@ -13056,6 +13112,12 @@ const App = () => {
                     label: 'Coffee',
                     image: '/assets/images/category_coffee_v3.webp',
                     sub: '5 Estate Blends'
+                  },
+                  {
+                    id: 'tea',
+                    label: 'Tea',
+                    image: '/assets/images/category_tea_v1.webp',
+                    sub: 'Garden Fresh Tea'
                   },
                   {
                     id: 'pepper',
@@ -13105,11 +13167,13 @@ const App = () => {
               <div className="section-head text-center" style={{ marginBottom: activeCategory === 'combos' ? '2rem' : '2.5rem' }}>
                 <h2 className="section-title">
                   {activeCategory === 'coffee' && 'Malenadu Premium Coffee Collection'}
+                  {activeCategory === 'tea' && 'Kelagur Garden Fresh Tea Collection'}
                   {activeCategory === 'pepper' && 'Malenadu Black Pepper Collection'}
                   {activeCategory === 'combos' && 'Build Your Custom Estate Combo'}
                 </h2>
                 <p className="section-subtitle">
                   {activeCategory === 'coffee' && 'Experience the rich aroma of handpicked single-estate beans from the hills of Chikkamagaluru.'}
+                  {activeCategory === 'tea' && 'The taste of tradition and freshness from the heritage Kelagur Tea Estate in Javali, Chikkamagaluru.'}
                   {activeCategory === 'pepper' && 'Authentic, pungent organic Tellicherry black pepper hand-harvested from our canopy shade trees.'}
                   {activeCategory === 'combos' && 'Select your preferred single-estate coffee roast and estate pepper size below to create your custom value combo.'}
                 </p>
@@ -13132,7 +13196,7 @@ const App = () => {
               ) : (() => {
                 const currentList = activeCategory === 'coffee'
                   ? coffeeProducts
-                  : pepperProducts;
+                  : (activeCategory === 'tea' ? teaProducts : pepperProducts);
 
                 if (currentList.length === 0) {
                   return (

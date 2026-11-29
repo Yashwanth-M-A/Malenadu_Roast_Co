@@ -66,6 +66,7 @@ export const AdminProductsManager = () => {
   // Compute flattened list with category attached
   const allProducts = [
     ...(productsData.coffee || []).map(p => ({ ...p, categoryKey: 'coffee', categoryLabel: 'Coffee' })),
+    ...(productsData.tea || []).map(p => ({ ...p, categoryKey: 'tea', categoryLabel: 'Tea' })),
     ...(productsData.pepper || []).map(p => ({ ...p, categoryKey: 'pepper', categoryLabel: 'Pepper' })),
     ...(productsData.combos || []).map(p => ({ ...p, categoryKey: 'combos', categoryLabel: 'Combo Pack' }))
   ];
@@ -383,9 +384,10 @@ export const AdminProductsManager = () => {
         <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
           {[
             { id: 'all', label: `All (${totalCount})` },
-            { id: 'coffee', label: `☕ Coffee (${(productsData.coffee || []).length})` },
-            { id: 'pepper', label: `🌿 Pepper (${(productsData.pepper || []).length})` },
-            { id: 'combos', label: `🎁 Combos (${(productsData.combos || []).length})` }
+            { id: 'coffee', label: `Coffee (${(productsData.coffee || []).length})` },
+            { id: 'tea', label: `Tea (${(productsData.tea || []).length})` },
+            { id: 'pepper', label: `Pepper (${(productsData.pepper || []).length})` },
+            { id: 'combos', label: `Combos (${(productsData.combos || []).length})` }
           ].map(tab => (
             <button
               key={tab.id}
@@ -469,8 +471,8 @@ export const AdminProductsManager = () => {
                         textTransform: 'uppercase',
                         padding: '2px 8px',
                         borderRadius: '10px',
-                        background: p.categoryKey === 'coffee' ? '#fef3c7' : p.categoryKey === 'pepper' ? '#f1f5f9' : '#ecfdf5',
-                        color: p.categoryKey === 'coffee' ? '#92400e' : p.categoryKey === 'pepper' ? '#334155' : '#065f46'
+                        background: p.categoryKey === 'coffee' ? '#fef3c7' : p.categoryKey === 'tea' ? '#dcfce7' : p.categoryKey === 'pepper' ? '#f1f5f9' : '#ecfdf5',
+                        color: p.categoryKey === 'coffee' ? '#92400e' : p.categoryKey === 'tea' ? '#166534' : p.categoryKey === 'pepper' ? '#334155' : '#065f46'
                       }}>
                         {p.categoryLabel}
                       </span>
@@ -1006,9 +1008,10 @@ export const AdminProductsManager = () => {
                   onChange={(e) => setFormData(prev => ({ ...prev, category: e.target.value }))}
                   style={{ width: '100%', padding: '0.6rem 0.8rem', border: '1px solid #cbd5e1', borderRadius: '7px', fontSize: '0.85rem' }}
                 >
-                  <option value="coffee">☕ Coffee Collection (Featured in Coffee Section)</option>
-                  <option value="pepper">🌿 Estate Pepper Reserve (Featured in Pepper Section)</option>
-                  <option value="combos">🎁 Heritage Combo Pack (Featured in Combos Section)</option>
+                  <option value="coffee">Coffee Collection (Featured in Coffee Section)</option>
+                  <option value="tea">Tea Collection (Featured in Tea Section)</option>
+                  <option value="pepper">Estate Pepper Reserve (Featured in Pepper Section)</option>
+                  <option value="combos">Heritage Combo Pack (Featured in Combos Section)</option>
                 </select>
               </div>
 

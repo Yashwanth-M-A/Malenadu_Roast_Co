@@ -2518,7 +2518,7 @@ button { cursor: pointer; font-family: var(--font-sans); border: none; outline: 
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  gap: clamp(1.5rem, 5vw, 4rem);
+  gap: clamp(1rem, 3.5vw, 3rem);
   margin-bottom: 3.5rem;
   padding: 0 0.5rem;
   width: 100%;
@@ -2672,6 +2672,26 @@ button { cursor: pointer; font-family: var(--font-sans); border: none; outline: 
 .blue-tokai-circle-item.cat-coffee.active .blue-tokai-active-indicator {
   background: linear-gradient(90deg, #5A2E17, #9C5B28);
   box-shadow: 0 2px 8px rgba(111, 62, 27, 0.45);
+}
+
+/* Tea Category */
+.blue-tokai-circle-item.cat-tea:hover .blue-tokai-circle-thumb {
+  border-color: #1A3822;
+  box-shadow: 0 8px 24px rgba(26, 56, 34, 0.35);
+}
+.blue-tokai-circle-item.cat-tea:hover .blue-tokai-circle-label {
+  color: #1A3822;
+}
+.blue-tokai-circle-item.cat-tea.active .blue-tokai-circle-thumb {
+  border: 3.5px solid #1A3822;
+  box-shadow: 0 0 0 2px #FAF7F2, 0 6px 20px rgba(26, 56, 34, 0.4);
+}
+.blue-tokai-circle-item.cat-tea.active .blue-tokai-circle-label {
+  color: #1A3822;
+}
+.blue-tokai-circle-item.cat-tea.active .blue-tokai-active-indicator {
+  background: linear-gradient(90deg, #1A3822, #3D6B42);
+  box-shadow: 0 2px 8px rgba(26, 56, 34, 0.45);
 }
 
 /* Pepper Category */

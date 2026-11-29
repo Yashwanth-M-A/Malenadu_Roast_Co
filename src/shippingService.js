@@ -49,7 +49,7 @@ export const calculateCartTotals = (cart) => {
     const nameLower = (item.name || '').toLowerCase();
     const weightStr = (item.weight || item.selectedWeight || '').toLowerCase();
     const is500g = weightStr.includes('500g');
-    const isCoffee = !nameLower.includes('pepper') && item.category !== 'pepper' && !nameLower.includes('combo');
+    const isCoffee = !nameLower.includes('pepper') && item.category !== 'pepper' && !nameLower.includes('combo') && !nameLower.includes('tea') && item.category !== 'tea';
 
     if (isCoffee && is500g) {
       const variety = detectCoffeeVariety(item.name);
@@ -128,9 +128,11 @@ export const getCartShippingDetails = (cart, pincode = '') => {
   let totalGrams = 0;
   let coffeeGrams = 0;
   let pepperGrams = 0;
+  let teaGrams = 0;
   let hasCoffee500g = false;
   let hasCoffee1kg = false;
   let hasPepper = false;
+  let hasTea = false;
 
   cart.forEach(item => {
     const qty = Number(item.qty) || 1;
@@ -138,6 +140,7 @@ export const getCartShippingDetails = (cart, pincode = '') => {
     const nameLower = (item.name || '').toLowerCase();
     const weightStr = (item.weight || item.selectedWeight || '').toLowerCase();
     const isPepper = nameLower.includes('pepper') || item.category === 'pepper';
+    const isTea = nameLower.includes('tea') || item.category === 'tea';
 
     let itemGrams = 500;
     if (weightStr.includes('1kg') || weightStr.includes('1 kg') || weightStr.includes('1000g')) {
@@ -155,6 +158,9 @@ export const getCartShippingDetails = (cart, pincode = '') => {
     if (isPepper) {
       hasPepper = true;
       pepperGrams += itemGrams * qty;
+    } else if (isTea) {
+      hasTea = true;
+      teaGrams += itemGrams * qty;
     } else {
       coffeeGrams += itemGrams * qty;
       if (itemGrams >= 1000) hasCoffee1kg = true;
@@ -164,10 +170,11 @@ export const getCartShippingDetails = (cart, pincode = '') => {
 
   // FREE Shipping Conditions:
   // 1. Total coffee weight >= 1000g (1kg pack or two 500g packs)
-  // 2. OR Total cart weight >= 1000g
-  // 3. OR Cart subtotal >= ₹799
+  // 2. OR Total non-tea cart weight >= 1000g
+  // 3. OR Non-tea cart subtotal >= ₹799
   // 4. OR Customer buys Coffee (>=500g) + Tellicherry Pepper
   // 5. OR Product is the special ₹8 payment verification test sample
+  // Note: Tea NEVER receives free shipping per estate directive. Standard delivery is always applied.
   const hasSpecialFreeShippingItem = cart.some(item => 
     item.freeShipping === true ||
     Number(item.price) === 8 ||
@@ -175,14 +182,26 @@ export const getCartShippingDetails = (cart, pincode = '') => {
     (item.name || '').toLowerCase().includes('payment test')
   );
 
-  const isFreeShipping = hasSpecialFreeShippingItem || coffeeGrams >= 1000 || totalGrams >= 1000 || subtotal >= 799 || (coffeeGrams >= 500 && hasPepper);
+  const nonTeaGrams = coffeeGrams + pepperGrams;
+  const nonTeaSubtotal = cart
+    .filter(it => !((it.name || '').toLowerCase().includes('tea') || it.category === 'tea'))
+    .reduce((acc, it) => acc + (Number(it.price) || 0) * (Number(it.qty) || 1), 0);
+
+  // If cart contains Tea, free delivery is NOT offered for Tea orders. Standard delivery applies!
+  const isFreeShipping = !hasTea && (
+    hasSpecialFreeShippingItem ||
+    coffeeGrams >= 1000 ||
+    nonTeaGrams >= 1000 ||
+    nonTeaSubtotal >= 799 ||
+    (coffeeGrams >= 500 && hasPepper)
+  );
   
   // Pincode-based delivery rates: Karnataka = ₹44, Other States = ₹84
   const isKarnataka = isKarnatakaPincode(pincode);
   const standardFee = isKarnataka ? 44 : 84;
   const shippingFee = isFreeShipping ? 0 : standardFee;
-  const progressPct = isFreeShipping ? 100 : Math.min(95, Math.round((Math.max(coffeeGrams, totalGrams) / 1000) * 100));
-  const gramsToFree = Math.max(0, 1000 - Math.max(coffeeGrams, totalGrams));
+  const progressPct = isFreeShipping ? 100 : (hasTea ? 0 : Math.min(95, Math.round((Math.max(coffeeGrams, totalGrams) / 1000) * 100)));
+  const gramsToFree = isFreeShipping ? 0 : Math.max(0, 1000 - Math.max(coffeeGrams, totalGrams));
 
   // Compute per-item bundled/effective pricing
   const remainingPairedUnits = {};
@@ -197,7 +216,7 @@ export const getCartShippingDetails = (cart, pincode = '') => {
     const nameLower = (item.name || '').toLowerCase();
     const weightStr = (item.weight || item.selectedWeight || '').toLowerCase();
     const is500g = weightStr.includes('500g');
-    const isCoffee = !nameLower.includes('pepper') && item.category !== 'pepper' && !nameLower.includes('combo');
+    const isCoffee = !nameLower.includes('pepper') && item.category !== 'pepper' && !nameLower.includes('combo') && !nameLower.includes('tea') && item.category !== 'tea';
     const variety = isCoffee && is500g ? detectCoffeeVariety(item.name) : null;
 
     if (variety && remainingPairedUnits[variety] > 0) {

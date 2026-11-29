@@ -4,6 +4,83 @@
 
 export const MASTER_PRODUCT_REVIEWS = [
   {
+    "id": "rev-tea-1",
+    "productName": "Kelagur Tea",
+    "product": "Kelagur Tea",
+    "name": "Prashanth Hegde",
+    "city": "Bengaluru, Karnataka",
+    "location": "Bengaluru, Karnataka",
+    "rating": 5,
+    "title": "Authentic Kelagur estate taste from Javali!",
+    "text": "Kelagur tea is legendary across Karnataka for a reason. Having grown up visiting Mudigere and Javali, this tea brings back that exact brisk morning aroma. It brews a strong golden cup with hot milk and zero bitterness. Getting 1kg in four fresh 250g packs is super convenient.",
+    "date": "2026-11-20",
+    "verified": true,
+    "helpful": 42,
+    "tags": [
+      "Garden Fresh",
+      "Authentic Kelagur",
+      "Strong Chai"
+    ],
+    "isReal": false
+  },
+  {
+    "id": "rev-tea-2",
+    "productName": "Kelagur Tea",
+    "product": "Kelagur Tea",
+    "name": "Ananya Kulkarni",
+    "city": "Hubballi, Karnataka",
+    "location": "Hubballi, Karnataka",
+    "rating": 5,
+    "title": "Rich color and wonderful aroma",
+    "text": "We switched from supermarket dust tea to Kelagur Garden Fresh Tea, and the difference is night and day. You only need one teaspoon to get a rich amber liquor and genuine leaf aroma. The whole family loves it.",
+    "date": "2026-11-15",
+    "verified": true,
+    "helpful": 35,
+    "tags": [
+      "Rich Amber Liquor",
+      "Morning Kadak Chai"
+    ],
+    "isReal": false
+  },
+  {
+    "id": "rev-tea-3",
+    "productName": "Kelagur Tea",
+    "product": "Kelagur Tea",
+    "name": "Siddharth Rao",
+    "city": "Mangaluru, Karnataka",
+    "location": "Mangaluru, Karnataka",
+    "rating": 5,
+    "title": "Brilliant as both milk chai and black tea",
+    "text": "I drink my morning cup black with lemon and evening cup with hot milk. Kelagur tea works amazingly for both. Very clean and fresh. Fast delivery from Chikkamagaluru too.",
+    "date": "2026-11-10",
+    "verified": true,
+    "helpful": 28,
+    "tags": [
+      "Black & Milk Tea",
+      "Clean Taste"
+    ],
+    "isReal": false
+  },
+  {
+    "id": "rev-tea-4",
+    "productName": "Kelagur Tea",
+    "product": "Kelagur Tea",
+    "name": "Manjula Bhat",
+    "city": "Shivamogga, Karnataka",
+    "location": "Shivamogga, Karnataka",
+    "rating": 5,
+    "title": "Genuine S.L. Mathias estate product",
+    "text": "True to its reputation since 1927. The tea arrived well-packaged in four 250g pouches so the remaining packets stay airtight while one is in use. Delicious and invigorating.",
+    "date": "2026-11-04",
+    "verified": true,
+    "helpful": 22,
+    "tags": [
+      "Fresh Packaging",
+      "Heritage Estate"
+    ],
+    "isReal": false
+  },
+  {
     "id": "rev-est-1",
     "productName": "Malenadu Estate Reserve",
     "product": "Malenadu Estate Reserve",
