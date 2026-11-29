@@ -10282,6 +10282,35 @@ const PromotionalCarousel = () => {
       bgGradient: 'linear-gradient(135deg, #EAF3F9 0%, #DCE9F4 50%, #CFE1EE 100%)',
       waveColor: '#0E243A',
       hasFairyLights: true
+    },
+    {
+      id: 'kelagur-tea',
+      layout: 'text-left',
+      tag: 'HERITAGE ESTATE HARVEST • EST. 1927',
+      hasTagIcon: false,
+      titleLine1: 'Kelagur Garden',
+      titleLine2: 'Fresh Estate Tea',
+      italicAccent: 'The Taste of Tradition. The Freshness of Kelagur.',
+      italicColor: '#173E24',
+      desc: 'Brought to you directly from the heritage Kelagur Tea Estate in Javali, Chikkamagaluru. Distinct aroma, brisk malt character, packed in four 250g foil pouches for lasting freshness.',
+      btnText: 'Shop Kelagur Tea',
+      btnClass: 'btn-slide-1',
+      link: '#tea',
+      cardImg: '/assets/images/tea_glass_pot_showcase.webp',
+      cardImgStyle: {
+        mixBlendMode: 'normal',
+        borderRadius: '22px',
+        boxShadow: '0 20px 45px rgba(24, 17, 12, 0.22)',
+        border: '3px solid rgba(255, 255, 255, 0.8)',
+        maxHeight: 'clamp(320px, 32vw, 440px)',
+        width: 'auto',
+        objectFit: 'contain',
+        background: '#FAF7F2',
+        padding: '1rem'
+      },
+      bgGradient: 'linear-gradient(135deg, #F3F8F4 0%, #E6F2E8 50%, #D4E8D8 100%)',
+      waveColor: '#143820',
+      hasFairyLights: false
     }
   ];
 
@@ -10356,6 +10385,15 @@ const PromotionalCarousel = () => {
     }
     if (link === '#partner-machine' || link === '#partner-with-us') {
       const element = document.getElementById('partner-with-us');
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth' });
+      }
+      return;
+    }
+    if (link === '#tea' || link === '#coffee' || link === '#pepper' || link === '#combos') {
+      window.location.hash = link;
+      const targetId = link.replace('#', '');
+      const element = document.getElementById(targetId);
       if (element) {
         element.scrollIntoView({ behavior: 'smooth' });
       }
@@ -13124,7 +13162,7 @@ const App = () => {
             onOrderNow={() => { setCurrentPage('order'); window.scrollTo(0, 0); }}
             onSelectCategory={setActiveCategory}
           />
-          {activeCategory !== 'tea' && <PromotionalCarousel />}
+          <PromotionalCarousel />
 
 
           {/* ============================================================
