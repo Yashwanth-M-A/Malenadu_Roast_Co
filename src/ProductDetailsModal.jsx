@@ -114,7 +114,7 @@ export const ProductDetailsModal = ({ product, isOpen, onClose, onAddToCart, onB
   };
 
   const isCoffee = product.category === 'coffee' || (!product.category && product.specs?.roast);
-  const isTea = product.category === 'tea';
+  const isTea = product?.category === 'tea' || (product?.name || '').toLowerCase().includes('tea');
   const isPepper = product.category === 'pepper';
   const isCombo = product.category === 'combos';
 
@@ -455,33 +455,54 @@ export const ProductDetailsModal = ({ product, isOpen, onClose, onAddToCart, onB
                     );
                   })}
                 </div>
-                {/* Dynamic 500g vs 1kg Shipping Tier Badge */}
-                <div style={{
-                  marginTop: '10px',
-                  padding: '7px 12px',
-                  borderRadius: '6px',
-                  background: (selectedVariant?.weight || '').includes('1kg') ? '#f0fdf4' : '#fffbeb',
-                  border: (selectedVariant?.weight || '').includes('1kg') ? '1px solid #bbf7d0' : '1px solid #fde68a',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  fontSize: '0.78rem'
-                }}>
-                  {(selectedVariant?.weight || '').includes('1kg') ? (
-                    <span style={{ color: '#15803d', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '5px' }}>
-                      <Truck size={14} color="#16a34a" /> 100% FREE Express Delivery Unlocked (1kg Pack)
+                {/* Dynamic 500g vs 1kg Shipping Tier Badge - Only for Coffee/Non-Tea */}
+                {!isTea ? (
+                  <div style={{
+                    marginTop: '10px',
+                    padding: '7px 12px',
+                    borderRadius: '6px',
+                    background: (selectedVariant?.weight || '').includes('1kg') ? '#f0fdf4' : '#fffbeb',
+                    border: (selectedVariant?.weight || '').includes('1kg') ? '1px solid #bbf7d0' : '1px solid #fde68a',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    fontSize: '0.78rem'
+                  }}>
+                    {(selectedVariant?.weight || '').includes('1kg') ? (
+                      <span style={{ color: '#15803d', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '5px' }}>
+                        <Truck size={14} color="#16a34a" /> 100% FREE Express Delivery Unlocked (1kg Pack)
+                      </span>
+                    ) : (
+                      <span style={{ color: '#92400e', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '5px' }}>
+                        <Truck size={14} color="#d97706" /> Delivery: ₹50 <strong style={{ color: '#16a34a', marginLeft: 4 }}>• Choose 1kg for FREE Delivery!</strong>
+                      </span>
+                    )}
+                    {(selectedVariant?.weight || '').includes('1kg') && (
+                      <span style={{ fontSize: '0.7rem', background: '#16a34a', color: '#fff', padding: '1px 6px', borderRadius: '4px', fontWeight: 700 }}>
+                        SAVE ₹50
+                      </span>
+                    )}
+                  </div>
+                ) : (
+                  <div style={{
+                    marginTop: '10px',
+                    padding: '7px 12px',
+                    borderRadius: '6px',
+                    background: '#f8fafc',
+                    border: '1px solid #e2e8f0',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    fontSize: '0.78rem'
+                  }}>
+                    <span style={{ color: '#334155', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '6px' }}>
+                      <Truck size={14} color="#0284c7" /> Express Estate Dispatch (₹44 Karnataka / ₹84 Other States)
                     </span>
-                  ) : (
-                    <span style={{ color: '#92400e', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '5px' }}>
-                      <Truck size={14} color="#d97706" /> Delivery: ₹50 <strong style={{ color: '#16a34a', marginLeft: 4 }}>• Choose 1kg for FREE Delivery!</strong>
+                    <span style={{ fontSize: '0.7rem', background: '#0284c7', color: '#fff', padding: '1px 6px', borderRadius: '4px', fontWeight: 700 }}>
+                      Standard Delivery
                     </span>
-                  )}
-                  {(selectedVariant?.weight || '').includes('1kg') && (
-                    <span style={{ fontSize: '0.7rem', background: '#16a34a', color: '#fff', padding: '1px 6px', borderRadius: '4px', fontWeight: 700 }}>
-                      SAVE ₹50
-                    </span>
-                  )}
-                </div>
+                  </div>
+                )}
               </div>
             )}
 
@@ -510,7 +531,7 @@ export const ProductDetailsModal = ({ product, isOpen, onClose, onAddToCart, onB
                   </span>
                 </div>
                 <div style={{ fontSize: '0.78rem', color: '#059669', fontWeight: 600, marginTop: '2px' }}>
-                  ✓ Inclusive of 5% GST &bull; Fresh Batch-Roasted in Chikkamagaluru
+                  {isTea ? '✓ Inclusive of 5% GST • Garden Fresh Estate Harvest' : '✓ Inclusive of 5% GST • Fresh Batch-Roasted in Chikkamagaluru'}
                 </div>
               </div>
 
@@ -583,7 +604,7 @@ export const ProductDetailsModal = ({ product, isOpen, onClose, onAddToCart, onB
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '0.8rem', color: '#2C1810', fontWeight: 600 }}>
                 <Award size={16} color="#b45309" />
-                <span>Multi-layer Aroma Pouch with 1-Way Freshness Valve</span>
+                <span>{isTea ? 'Garden Fresh 4 x 250g Vacuum-Sealed Pouches (1kg)' : 'Multi-layer Aroma Pouch with 1-Way Freshness Valve'}</span>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '0.8rem', color: '#2C1810', fontWeight: 600 }}>
                 <Truck size={16} color="#0284c7" />
@@ -596,7 +617,7 @@ export const ProductDetailsModal = ({ product, isOpen, onClose, onAddToCart, onB
               <div>
                 <h3 style={{ margin: '0 0 10px', fontSize: '1rem', color: '#18110C', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '8px' }}>
                   <Info size={16} color="#C8935A" />
-                  <span>Roaster's Specifications & Blend Details</span>
+                  <span>{isTea ? "Estate Specifications & Product Details" : "Roaster's Specifications & Blend Details"}</span>
                 </h3>
 
                 <div style={{

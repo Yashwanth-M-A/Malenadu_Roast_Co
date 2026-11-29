@@ -6514,7 +6514,32 @@ const CartSidebar = ({ isOpen, onClose, cart, updateQuantity, onCheckout, onAddT
 
             {/* Dynamic Free Delivery Progress Bar & Tier Gauge */}
             {cart.length > 0 && (
-              shippingDetails.isFreeShipping ? (
+              shippingDetails.hasTea ? (
+                <div style={{
+                  background: 'linear-gradient(135deg, #FAF8F5 0%, #F3EFEA 100%)',
+                  borderBottom: '1px solid rgba(200, 147, 90, 0.3)',
+                  padding: '0.85rem 1.25rem',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: '8px'
+                }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    <Truck size={16} color="#0284c7" />
+                    <div>
+                      <div style={{ fontWeight: 700, color: '#18110C', fontSize: '0.82rem' }}>
+                        Standard Estate Delivery
+                      </div>
+                      <div style={{ fontSize: '0.74rem', color: '#64748b' }}>
+                        ₹44 for Karnataka &bull; ₹84 for other states pan-India
+                      </div>
+                    </div>
+                  </div>
+                  <span style={{ fontSize: '0.7rem', background: '#0284c7', color: '#ffffff', padding: '2px 8px', borderRadius: '4px', fontWeight: 700 }}>
+                    Direct Dispatch
+                  </span>
+                </div>
+              ) : shippingDetails.isFreeShipping ? (
                 <div style={{
                   background: 'linear-gradient(135deg, #FAF8F5 0%, #F3EFEA 100%)',
                   borderBottom: '1px solid rgba(200, 147, 90, 0.3)',
@@ -6600,7 +6625,7 @@ const CartSidebar = ({ isOpen, onClose, cart, updateQuantity, onCheckout, onAddT
                             Malenadu Estate Reserve
                           </div>
                           <div style={{ fontSize: '0.72rem', color: '#64748b', marginTop: '1px' }}>
-                            <strong style={{ color: '#0F172A' }}>₹469</strong> (500g) • <span style={{ color: '#15803d', fontWeight: 600 }}>Unlocks Free Delivery</span>
+                            <strong style={{ color: '#0F172A' }}>₹469</strong> (500g) • <span style={{ color: '#15803d', fontWeight: 600 }}>{shippingDetails.hasTea ? 'Single-Estate Reserve' : 'Unlocks Free Delivery'}</span>
                           </div>
                         </div>
                       </div>
@@ -8601,7 +8626,11 @@ const CheckoutModal = ({
                     gap: '4px'
                   }}
                 >
-                  {checkoutStep > 2 ? '✓ 2. Free Delivery Offers' : checkoutStep === 2 ? '● 2. Free Delivery Offers' : '2. Free Delivery Offers'}
+                  {checkoutStep > 2
+                    ? (shippingInfo.hasTea ? '✓ 2. Estate Add-ons' : '✓ 2. Free Delivery Offers')
+                    : checkoutStep === 2
+                      ? (shippingInfo.hasTea ? '● 2. Estate Add-ons' : '● 2. Free Delivery Offers')
+                      : (shippingInfo.hasTea ? '2. Estate Add-ons' : '2. Free Delivery Offers')}
                 </span>
                 <span style={{ color: 'rgba(255,255,255,0.35)' }}>→</span>
                 <span style={{
@@ -9455,7 +9484,7 @@ const CheckoutModal = ({
                       letterSpacing: '0.4px',
                       textTransform: 'uppercase'
                     }}>
-                      {shippingFee === 0 ? '✓ Free Delivery' : `Save ₹${shippingInfo.standardFee} Shipping`}
+                      {shippingFee === 0 ? '✓ Free Delivery' : (shippingInfo.hasTea ? 'Standard Delivery' : `Save ₹${shippingInfo.standardFee} Shipping`)}
                     </span>
                     <span style={{ fontSize: '0.75rem', fontWeight: 800, color: shippingFee === 0 ? '#166534' : '#92400e' }}>
                       {shippingFee === 0 ? `SAVED ₹${shippingInfo.standardFee}` : `DELIVERY: ₹${shippingInfo.standardFee} (${shippingInfo.isKarnataka ? 'Karnataka' : 'Other States'})`}
@@ -9463,29 +9492,35 @@ const CheckoutModal = ({
                   </div>
 
                   <h3 style={{ margin: '0 0 4px', fontSize: '1.05rem', color: shippingFee === 0 ? '#065f46' : '#78350f', fontWeight: 800 }}>
-                    {shippingFee === 0 ? 'Complimentary Free Delivery Unlocked' : 'Add more items to unlock FREE Delivery'}
+                    {shippingFee === 0 ? 'Complimentary Free Delivery Unlocked' : (shippingInfo.hasTea ? 'Estate Package Dispatch' : 'Add more items to unlock FREE Delivery')}
                   </h3>
 
                   <p style={{ margin: 0, fontSize: '0.78rem', color: shippingFee === 0 ? '#047857' : '#92400e', lineHeight: 1.35 }}>
                     {shippingFee === 0
                       ? 'Your order qualifies for complimentary Pan-India Delivery!'
-                      : 'Add 1 more item below to unlock 100% FREE Delivery on this order.'}
+                      : (shippingInfo.hasTea
+                          ? 'Order dispatched directly from the Chikkamagaluru estate via express courier.'
+                          : 'Add 1 more item below to unlock 100% FREE Delivery on this order.')}
                   </p>
 
                   {/* Flipkart Progress Bar */}
-                  <div style={{ marginTop: '10px', background: shippingFee === 0 ? 'rgba(22, 163, 74, 0.2)' : 'rgba(217, 119, 6, 0.15)', height: '6px', borderRadius: '4px', overflow: 'hidden' }}>
-                    <div style={{
-                      height: '100%',
-                      width: `${shippingInfo.progressPct}%`,
-                      background: shippingFee === 0 ? '#16a34a' : 'linear-gradient(90deg, #f59e0b, #d97706)',
-                      borderRadius: '4px',
-                      transition: 'width 0.4s ease'
-                    }} />
-                  </div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '5px', fontSize: '0.72rem', color: shippingFee === 0 ? '#166534' : '#78350f', fontWeight: 700 }}>
-                    <span>Current Package: {shippingInfo.totalGrams}g</span>
-                    <span>{shippingFee === 0 ? 'Free Delivery Unlocked ✓' : 'Add 1 item to reach Free Delivery'}</span>
-                  </div>
+                  {!shippingInfo.hasTea && (
+                    <>
+                      <div style={{ marginTop: '10px', background: shippingFee === 0 ? 'rgba(22, 163, 74, 0.2)' : 'rgba(217, 119, 6, 0.15)', height: '6px', borderRadius: '4px', overflow: 'hidden' }}>
+                        <div style={{
+                          height: '100%',
+                          width: `${shippingInfo.progressPct}%`,
+                          background: shippingFee === 0 ? '#16a34a' : 'linear-gradient(90deg, #f59e0b, #d97706)',
+                          borderRadius: '4px',
+                          transition: 'width 0.4s ease'
+                        }} />
+                      </div>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '5px', fontSize: '0.72rem', color: shippingFee === 0 ? '#166534' : '#78350f', fontWeight: 700 }}>
+                        <span>Current Package: {shippingInfo.totalGrams}g</span>
+                        <span>{shippingFee === 0 ? 'Free Delivery Unlocked ✓' : 'Add 1 item to reach Free Delivery'}</span>
+                      </div>
+                    </>
+                  )}
                 </div>
 
                 {/* Subtitle Label */}
@@ -9551,7 +9586,7 @@ const CheckoutModal = ({
                         Malenadu Estate Reserve (500g)
                       </div>
                       <div style={{ fontSize: '0.72rem', color: '#64748b' }}>
-                        Fresh roastery grind • Unlocks Free Delivery
+                        {shippingInfo.hasTea ? 'Fresh roastery grind · 500g Value Pack' : 'Fresh roastery grind • Unlocks Free Delivery'}
                       </div>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginTop: '2px' }}>
                         <span style={{ fontSize: '0.92rem', fontWeight: 800, color: '#0f172a' }}>₹{COFFEE_ADDON.price}</span>
@@ -9638,7 +9673,7 @@ const CheckoutModal = ({
                             Malenadu Pepper Reserve (250g)
                           </div>
                           <div style={{ fontSize: '0.72rem', color: '#64748b' }}>
-                            Handpicked bold black pepper • Unlocks Free Delivery
+                            {shippingInfo.hasTea ? 'Handpicked bold black pepper · 250g Pack' : 'Handpicked bold black pepper • Unlocks Free Delivery'}
                           </div>
                           <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginTop: '2px' }}>
                             <span style={{ fontSize: '0.92rem', fontWeight: 800, color: '#166534' }}>₹{PEPPER_ADDON.price}</span>

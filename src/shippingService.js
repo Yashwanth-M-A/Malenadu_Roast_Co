@@ -201,7 +201,7 @@ export const getCartShippingDetails = (cart, pincode = '') => {
   const standardFee = isKarnataka ? 44 : 84;
   const shippingFee = isFreeShipping ? 0 : standardFee;
   const progressPct = isFreeShipping ? 100 : (hasTea ? 0 : Math.min(95, Math.round((Math.max(coffeeGrams, totalGrams) / 1000) * 100)));
-  const gramsToFree = isFreeShipping ? 0 : Math.max(0, 1000 - Math.max(coffeeGrams, totalGrams));
+  const gramsToFree = (isFreeShipping || hasTea) ? 0 : Math.max(0, 1000 - Math.max(coffeeGrams, totalGrams));
 
   // Compute per-item bundled/effective pricing
   const remainingPairedUnits = {};
@@ -259,6 +259,7 @@ export const getCartShippingDetails = (cart, pincode = '') => {
     totalGrams,
     coffeeGrams,
     pepperGrams,
+    hasTea,
     isFreeShipping,
     shippingFee,
     standardFee,
