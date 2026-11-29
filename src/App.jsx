@@ -13179,6 +13179,36 @@ const App = () => {
                 </p>
               </div>
 
+              {/* Tea Category Featured Cover Banner */}
+              {activeCategory === 'tea' && (
+                <div className="tea-section-cover-banner">
+                  <div className="tea-cover-inner">
+                    <img
+                      src="/assets/images/tea_section_cover.webp"
+                      alt="Kelagur Tea Estate Garden Fresh Tea"
+                      className="tea-cover-img"
+                    />
+                    <div className="tea-cover-gradient" />
+                    <div className="tea-cover-content">
+                      <div className="tea-cover-badge">
+                        <span>Heritage Estate · Javali, Chikkamagaluru</span>
+                      </div>
+                      <h3 className="tea-cover-title">
+                        The Taste of Tradition. The Freshness of Kelagur.
+                      </h3>
+                      <p className="tea-cover-desc">
+                        Garden Fresh Tea represents our tea estate's identity, offering a fragrant, aromatic, and refreshing experience for your everyday tea moments.
+                      </p>
+                      <div className="tea-cover-tags">
+                        <span><span className="dot" /> Garden Fresh Single Estate</span>
+                        <span><span className="dot" /> Noted for Fragrance and Aroma</span>
+                        <span><span className="dot" /> 4 x 250g Sealed Value Pack (1kg)</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
               {/* Section Body: Custom Combo Studio vs Products Grid */}
               {activeCategory === 'combos' ? (
                 <Suspense fallback={
