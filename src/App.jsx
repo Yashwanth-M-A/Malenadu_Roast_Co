@@ -13124,7 +13124,7 @@ const App = () => {
             onOrderNow={() => { setCurrentPage('order'); window.scrollTo(0, 0); }}
             onSelectCategory={setActiveCategory}
           />
-          <PromotionalCarousel />
+          {activeCategory !== 'tea' && <PromotionalCarousel />}
 
 
           {/* ============================================================
@@ -13214,17 +13214,11 @@ const App = () => {
                 </p>
               </div>
 
-              {/* Tea Category Featured Cover Banner */}
+              {/* Tea Category Featured Estate Showcase Banner (Split Non-Overlapping Layout) */}
               {activeCategory === 'tea' && (
                 <div className="tea-section-cover-banner">
-                  <div className="tea-cover-inner">
-                    <img
-                      src="/assets/images/tea_section_cover.webp"
-                      alt="Kelagur Tea Estate Garden Fresh Tea"
-                      className="tea-cover-img"
-                    />
-                    <div className="tea-cover-gradient" />
-                    <div className="tea-cover-content">
+                  <div className="tea-showcase-grid">
+                    <div className="tea-showcase-text">
                       <div className="tea-cover-badge">
                         <span>Heritage Estate · Javali, Chikkamagaluru</span>
                       </div>
@@ -13239,6 +13233,14 @@ const App = () => {
                         <span><span className="dot" /> Noted for Fragrance and Aroma</span>
                         <span><span className="dot" /> 4 x 250g Sealed Value Pack (1kg)</span>
                       </div>
+                    </div>
+
+                    <div className="tea-showcase-media">
+                      <img
+                        src="/assets/images/tea_glass_pot_showcase.webp"
+                        alt="Kelagur Fresh Garden Tea with Fresh Leaves"
+                        className="tea-showcase-img"
+                      />
                     </div>
                   </div>
                 </div>
