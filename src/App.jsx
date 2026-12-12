@@ -13696,7 +13696,7 @@ const App = () => {
                     {
                       id: 'coffee',
                       label: 'Premium Coffee',
-                      image: '/assets/images/category_coffee_v3.webp',
+                      image: '/assets/images/category_coffee_showcase.webp',
                       sub: 'Explore all five estate varieties'
                     },
                     {
