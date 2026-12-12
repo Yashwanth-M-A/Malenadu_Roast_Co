@@ -3016,6 +3016,22 @@ button { cursor: pointer; font-family: var(--font-sans); border: none; outline: 
   transform: scale(1.04);
 }
 
+.estate-category-card.cat-tea .estate-category-media {
+  background: #FFFFFF;
+}
+
+.estate-category-card.cat-tea .estate-category-media img {
+  transform: scale(1.12);
+}
+
+.estate-category-card.cat-tea:hover .estate-category-media img {
+  transform: scale(1.16);
+}
+
+.estate-category-card.cat-combos .estate-category-media {
+  background: #FFFFFF;
+}
+
 .estate-category-card.active .estate-category-media {
   border: 2.5px solid #C8935A;
   box-shadow: 0 0 0 3px rgba(200, 147, 90, 0.22), 0 16px 34px rgba(140, 98, 57, 0.2);

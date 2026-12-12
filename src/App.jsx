@@ -13191,25 +13191,25 @@ const App = () => {
                     {
                       id: 'coffee',
                       label: 'Premium Coffee',
-                      image: '/assets/images/category_card_coffee.webp',
+                      image: '/assets/images/category_coffee_v3.webp',
                       sub: 'Explore all five estate varieties'
                     },
                     {
                       id: 'tea',
                       label: 'Premium Tea',
-                      image: '/assets/images/category_card_tea.webp',
+                      image: '/assets/images/category_tea_v1.webp',
                       sub: 'Explore Kelagur Garden Fresh tea'
                     },
                     {
                       id: 'pepper',
                       label: 'Black Pepper',
-                      image: '/assets/images/category_card_pepper.webp',
+                      image: '/assets/images/category_pepper_v3.webp',
                       sub: 'Explore our handpicked estate pepper'
                     },
                     {
                       id: 'combos',
                       label: 'Exclusive Combos',
-                      image: '/assets/images/category_card_combos.webp',
+                      image: '/assets/images/category_combos_v5.webp',
                       sub: 'Coffee and spice combinations'
                     }
                   ].map(cat => {
