@@ -3016,18 +3016,6 @@ button { cursor: pointer; font-family: var(--font-sans); border: none; outline: 
   transform: scale(1.04);
 }
 
-.estate-category-card.cat-tea .estate-category-media {
-  background: #FFFFFF;
-}
-
-.estate-category-card.cat-tea .estate-category-media img {
-  transform: scale(1.12);
-}
-
-.estate-category-card.cat-tea:hover .estate-category-media img {
-  transform: scale(1.16);
-}
-
 .estate-category-card.cat-combos .estate-category-media {
   background: #FFFFFF;
 }
@@ -3165,6 +3153,122 @@ button { cursor: pointer; font-family: var(--font-sans); border: none; outline: 
   .estate-category-cta svg {
     width: 14px;
     height: 14px;
+  }
+}
+
+/* ============================================================
+   DEDICATED CATEGORY COLLECTION PAGE (/ #coffee, #tea, #pepper, #combos)
+   ============================================================ */
+.category-page-section {
+  min-height: 78vh;
+  padding-top: 108px;
+  padding-bottom: 4.5rem;
+  background: #FAF7F2;
+}
+
+.category-page-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  padding-bottom: 1.15rem;
+  border-bottom: 1px solid rgba(140, 98, 57, 0.16);
+}
+
+.category-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.55rem 1.05rem;
+  border-radius: 999px;
+  background: #FFFFFF;
+  color: #18110C;
+  border: 1.5px solid rgba(140, 98, 57, 0.3);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(24, 17, 12, 0.05);
+}
+
+.category-back-btn:hover {
+  background: #18110C;
+  color: #E8CA80;
+  border-color: #18110C;
+}
+
+.category-switcher-pills {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.category-switcher-pill {
+  padding: 0.48rem 1rem;
+  border-radius: 999px;
+  background: #FFFFFF;
+  color: #5A4638;
+  border: 1px solid rgba(140, 98, 57, 0.24);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.category-switcher-pill:hover {
+  border-color: #C8935A;
+  color: #18110C;
+}
+
+.category-switcher-pill.active {
+  background: #18110C;
+  color: #E8CA80;
+  border-color: #C8935A;
+  box-shadow: 0 4px 12px rgba(24, 17, 12, 0.18);
+}
+
+.category-page-hero {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 2.4rem auto;
+}
+
+.category-page-eyebrow {
+  display: inline-block;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #8C6239;
+  margin-bottom: 0.5rem;
+}
+
+@media (max-width: 640px) {
+  .category-page-section {
+    padding-top: 90px;
+    padding-bottom: 3rem;
+  }
+  .category-page-topbar {
+    gap: 0.75rem;
+    margin-bottom: 1.4rem;
+    padding-bottom: 0.9rem;
+  }
+  .category-switcher-pills {
+    width: 100%;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 4px;
+  }
+  .category-switcher-pill {
+    white-space: nowrap;
+    font-size: 0.75rem;
+    padding: 0.42rem 0.85rem;
   }
 }
 

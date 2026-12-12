@@ -173,7 +173,11 @@ const Header = ({
       targetSection = 'home';
     }
 
-    if (currentPage !== 'home' && setCurrentPage) {
+    if (['coffee', 'tea', 'pepper', 'combos'].includes(targetSection) && setCurrentPage) {
+      setCurrentPage(targetSection);
+      window.location.hash = targetSection;
+      window.scrollTo(0, 0);
+    } else if (currentPage !== 'home' && setCurrentPage) {
       setCurrentPage('home');
       window.location.hash = '';
       setTimeout(() => {
@@ -204,12 +208,19 @@ const Header = ({
 
   const handleNavClick = (e, targetHash) => {
     setMobileMenuOpen(false);
+    const id = targetHash.replace('#', '');
+    if (['coffee', 'tea', 'pepper', 'combos'].includes(id) && setCurrentPage) {
+      e.preventDefault();
+      setCurrentPage(id);
+      window.location.hash = targetHash;
+      window.scrollTo(0, 0);
+      return;
+    }
     if (currentPage !== 'home' && setCurrentPage) {
       e.preventDefault();
       setCurrentPage('home');
       window.location.hash = targetHash;
       setTimeout(() => {
-        const id = targetHash.replace('#', '');
         const el = document.getElementById(id);
         if (el) el.scrollIntoView({ behavior: 'smooth' });
       }, 100);
@@ -603,11 +614,9 @@ const Hero = ({ onOrderNow, onSelectCategory }) => {
   const navigateToSection = (categoryId) => {
     if (onSelectCategory) {
       onSelectCategory(categoryId);
-    }
-    window.location.hash = categoryId;
-    const targetEl = document.getElementById(categoryId) || document.getElementById('products');
-    if (targetEl) {
-      targetEl.scrollIntoView({ behavior: 'smooth' });
+    } else {
+      window.location.hash = categoryId;
+      window.scrollTo(0, 0);
     }
   };
 
@@ -10392,11 +10401,7 @@ const PromotionalCarousel = () => {
     }
     if (link === '#tea' || link === '#coffee' || link === '#pepper' || link === '#combos') {
       window.location.hash = link;
-      const targetId = link.replace('#', '');
-      const element = document.getElementById(targetId);
-      if (element) {
-        element.scrollIntoView({ behavior: 'smooth' });
-      }
+      window.scrollTo(0, 0);
       return;
     }
     const targetId = link.replace('#', '');
@@ -10957,6 +10962,127 @@ const OrderPage = ({ onBack, coffeeProducts, teaProducts = [], pepperProducts, o
             </div>
           </motion.a>
         ))}
+      </div>
+    </section>
+  );
+};
+
+// ============================================================
+// DEDICATED CATEGORY COLLECTION PAGE (#coffee, #tea, #pepper, #combos)
+// ============================================================
+const CATEGORY_PAGE_META = {
+  coffee: {
+    eyebrow: 'Chikkamagaluru Single-Estate Roasts',
+    title: 'Malenadu Premium Coffee Collection',
+    subtitle: 'Experience the rich aroma of handpicked single-estate beans from the hills of Chikkamagaluru.'
+  },
+  tea: {
+    eyebrow: 'Kelagur Heritage Tea Estate • Est. 1927',
+    title: 'Kelagur Garden Fresh Tea Collection',
+    subtitle: 'The taste of tradition and freshness from the heritage Kelagur Tea Estate in Javali, Chikkamagaluru.'
+  },
+  pepper: {
+    eyebrow: 'Western Ghats Canopy Shade-Grown',
+    title: 'Malenadu Black Pepper Collection',
+    subtitle: 'Authentic, pungent organic Tellicherry black pepper hand-harvested from our canopy shade trees.'
+  },
+  combos: {
+    eyebrow: 'Curated Estate Pairings',
+    title: 'Build Your Custom Estate Combo',
+    subtitle: 'Select your preferred single-estate coffee roast and estate pepper size below to create your custom value combo.'
+  }
+};
+
+const CategoryPage = ({
+  category,
+  onBack,
+  onSelectCategory,
+  coffeeProducts,
+  teaProducts,
+  pepperProducts,
+  wishlist,
+  onToggleWishlist,
+  onAddToCart,
+  onBuyNow,
+  onOpenDetails,
+  onImageClick,
+  onShareProduct
+}) => {
+  const meta = CATEGORY_PAGE_META[category] || CATEGORY_PAGE_META.coffee;
+  const currentList = category === 'coffee'
+    ? coffeeProducts
+    : (category === 'tea' ? teaProducts : pepperProducts);
+
+  return (
+    <section className="category-page-section">
+      <div className="container">
+        <div className="category-page-topbar">
+          <button type="button" className="category-back-btn" onClick={onBack}>
+            <ChevronLeft size={16} strokeWidth={2.5} />
+            <span>Back to Home</span>
+          </button>
+
+          <div className="category-switcher-pills" role="tablist" aria-label="Switch Category">
+            {[
+              { id: 'coffee', label: 'Premium Coffee' },
+              { id: 'tea', label: 'Premium Tea' },
+              { id: 'pepper', label: 'Black Pepper' },
+              { id: 'combos', label: 'Exclusive Combos' }
+            ].map(tab => (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                aria-selected={category === tab.id}
+                className={`category-switcher-pill ${category === tab.id ? 'active' : ''}`}
+                onClick={() => onSelectCategory(tab.id)}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="category-page-hero">
+          <span className="category-page-eyebrow">{meta.eyebrow}</span>
+          <h1 className="section-title">{meta.title}</h1>
+          <p className="section-subtitle">{meta.subtitle}</p>
+        </div>
+
+        {category === 'combos' ? (
+          <Suspense fallback={
+            <div style={{ minHeight: '320px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <div style={{ width: '32px', height: '32px', border: '3px solid #C88A3E', borderTopColor: 'transparent', borderRadius: '50%', animation: 'spin 0.8s linear infinite' }} />
+            </div>
+          }>
+            <CustomComboBuilder
+              coffeeProducts={coffeeProducts}
+              pepperProducts={pepperProducts}
+              onAddToCart={onAddToCart}
+              onBuyNow={onBuyNow}
+            />
+          </Suspense>
+        ) : currentList.length === 0 ? (
+          <div style={{ textAlign: 'center', padding: '3rem 1rem', color: '#78716C' }}>
+            <p style={{ fontSize: '1.1rem' }}>No products available in this category at the moment.</p>
+          </div>
+        ) : (
+          <div className={`products-grid ${currentList.length === 1 ? 'single-item' : ''}`}>
+            {currentList.map(product => (
+              <ProductCard
+                key={product.id}
+                product={product}
+                onAddToCart={onAddToCart}
+                onBuyNow={onBuyNow}
+                isWishlisted={wishlist.some(w => w.id === product.id)}
+                onToggleWishlist={onToggleWishlist}
+                onImageClick={onImageClick}
+                onOpenDetails={onOpenDetails}
+                onShareProduct={onShareProduct}
+              />
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );
@@ -12499,21 +12625,33 @@ const App = () => {
     return () => window.removeEventListener('popstate', checkUrlParams);
   }, []);
 
-  // Hash-based routing for policies, order page & commercial partnership
+  // Hash-based routing for categories, policies, order page & commercial partnership
   useEffect(() => {
     const handleHashChange = () => {
-      const hash = window.location.hash.replace('#', '');
+      const hash = window.location.hash.replace('#', '').toLowerCase();
+      const categoryHashes = ['coffee', 'tea', 'pepper', 'combos'];
       const validPolicies = [
         'privacy-policy', 'refund-policy', 'terms-conditions', 'shipping-policy',
         'order', 'admin', 'commercial-partnership', 'partnership', 'wholesale'
       ];
-      if (validPolicies.includes(hash)) {
+      if (categoryHashes.includes(hash)) {
+        setCurrentPage(hash);
+        window.scrollTo(0, 0);
+      } else if (validPolicies.includes(hash)) {
         if (['partnership', 'wholesale'].includes(hash)) {
           setCurrentPage('commercial-partnership');
         } else {
           setCurrentPage(hash);
         }
         window.scrollTo(0, 0);
+      } else {
+        setCurrentPage('home');
+        if (hash) {
+          setTimeout(() => {
+            const el = document.getElementById(hash);
+            if (el) el.scrollIntoView({ behavior: 'smooth' });
+          }, 80);
+        }
       }
     };
     handleHashChange();
@@ -12663,22 +12801,14 @@ const App = () => {
     }
   };
 
-  // Dynamic Store Products & Inventory (Coffee, Pepper, Combos)
+  // Dynamic Store Products & Inventory (Coffee, Tea, Pepper, Combos)
   const [storeInventory, setStoreInventory] = useState(getStoredProducts);
-  const [activeCategory, setActiveCategory] = useState('coffee');
 
-  // Sync hash navigation (#coffee, #tea, #pepper, #combos)
-  useEffect(() => {
-    const syncHashCategory = () => {
-      const h = (window.location.hash || '').replace('#', '').toLowerCase();
-      if (['coffee', 'tea', 'pepper', 'combos'].includes(h)) {
-        setActiveCategory(h);
-      }
-    };
-    syncHashCategory();
-    window.addEventListener('hashchange', syncHashCategory);
-    return () => window.removeEventListener('hashchange', syncHashCategory);
-  }, []);
+  const openCategoryPage = (categoryId) => {
+    setCurrentPage(categoryId);
+    window.location.hash = categoryId;
+    window.scrollTo(0, 0);
+  };
   const coffeeProducts = storeInventory.coffee || [];
   const teaProducts = storeInventory.tea || [];
   const pepperProducts = storeInventory.pepper || [];
@@ -13144,6 +13274,29 @@ const App = () => {
             onBack={() => { setCurrentPage('home'); window.location.hash = ''; window.scrollTo(0, 0); }}
           />
         </Suspense>
+      ) : ['coffee', 'tea', 'pepper', 'combos'].includes(currentPage) ? (
+        <CategoryPage
+          category={currentPage}
+          onBack={() => {
+            setCurrentPage('home');
+            window.location.hash = 'products';
+            setTimeout(() => {
+              const el = document.getElementById('products');
+              if (el) el.scrollIntoView({ behavior: 'smooth' });
+            }, 80);
+          }}
+          onSelectCategory={openCategoryPage}
+          coffeeProducts={coffeeProducts}
+          teaProducts={teaProducts}
+          pepperProducts={pepperProducts}
+          wishlist={wishlist}
+          onToggleWishlist={toggleWishlist}
+          onAddToCart={handleAddToCart}
+          onBuyNow={handleBuyNow}
+          onOpenDetails={setActiveDetailsProduct}
+          onImageClick={setFullscreenImage}
+          onShareProduct={handleShareProduct}
+        />
       ) : ['privacy-policy', 'refund-policy', 'terms-conditions', 'shipping-policy'].includes(currentPage) ? (
         <Suspense fallback={
           <div style={{ minHeight: '60vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
@@ -13160,25 +13313,17 @@ const App = () => {
         <>
           <Hero
             onOrderNow={() => { setCurrentPage('order'); window.scrollTo(0, 0); }}
-            onSelectCategory={setActiveCategory}
+            onSelectCategory={openCategoryPage}
           />
           <PromotionalCarousel />
 
 
           {/* ============================================================
-          ARAKU-STYLE UNIFIED STORE SECTION (Coffee | Pepper | Combos)
-          Reduces vertical scrolling and provides one-click segmented tabs
+          EDITORIAL 2x2 CATEGORY SHOWCASE GRID (Navigates to dedicated pages)
          ============================================================ */}
           <section id="products" className="section bg-cream" style={{ position: 'relative', scrollMarginTop: '80px' }}>
-            {/* Invisible anchor points for existing navbar & external links */}
-            <span id="coffee" style={{ position: 'absolute', top: '-90px' }} />
-            <span id="tea" style={{ position: 'absolute', top: '-90px' }} />
-            <span id="pepper" style={{ position: 'absolute', top: '-90px' }} />
-            <span id="combos" style={{ position: 'absolute', top: '-90px' }} />
-
             <div className="container">
-              {/* Editorial 2x2 Category Showcase Grid */}
-              <div className="estate-category-showcase-wrap">
+              <div className="estate-category-showcase-wrap" style={{ marginBottom: 0 }}>
                 <div className="estate-category-showcase-header">
                   <div className="estate-category-eyebrow">
                     <span>Estate Harvest Collections</span>
@@ -13186,7 +13331,7 @@ const App = () => {
                   <h2 className="estate-category-heading">Explore What We Craft &amp; Harvest</h2>
                 </div>
 
-                <div className="estate-category-grid" role="tablist" aria-label="Product Categories">
+                <div className="estate-category-grid" aria-label="Product Categories">
                   {[
                     {
                       id: 'coffee',
@@ -13197,7 +13342,7 @@ const App = () => {
                     {
                       id: 'tea',
                       label: 'Premium Tea',
-                      image: '/assets/images/category_tea_v1.webp',
+                      image: '/assets/images/category_tea_showcase.webp',
                       sub: 'Explore Kelagur Garden Fresh tea'
                     },
                     {
@@ -13212,114 +13357,29 @@ const App = () => {
                       image: '/assets/images/category_combos_v5.webp',
                       sub: 'Coffee and spice combinations'
                     }
-                  ].map(cat => {
-                    const isActive = activeCategory === cat.id;
-                    return (
-                      <button
-                        key={cat.id}
-                        type="button"
-                        role="tab"
-                        aria-selected={isActive}
-                        className={`estate-category-card cat-${cat.id} ${isActive ? 'active' : ''}`}
-                        onClick={() => {
-                          setActiveCategory(cat.id);
-                          if (window.history.pushState) {
-                            window.history.pushState(null, null, '#' + cat.id);
-                          }
-                          const targetEl = document.getElementById('store-collection-results');
-                          if (targetEl) {
-                            setTimeout(() => {
-                              targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                            }, 60);
-                          }
-                        }}
-                      >
-                        <div className="estate-category-media">
-                          <img src={cat.image} alt={cat.label} loading="lazy" />
-                          {isActive && (
-                            <span className="estate-category-badge">
-                              <Check size={12} strokeWidth={3} />
-                              <span>Viewing</span>
-                            </span>
-                          )}
+                  ].map(cat => (
+                    <button
+                      key={cat.id}
+                      type="button"
+                      className={`estate-category-card cat-${cat.id}`}
+                      onClick={() => openCategoryPage(cat.id)}
+                    >
+                      <div className="estate-category-media">
+                        <img src={cat.image} alt={cat.label} loading="lazy" />
+                      </div>
+                      <div className="estate-category-meta">
+                        <div className="estate-category-text">
+                          <span className="estate-category-title">{cat.label}</span>
+                          <span className="estate-category-sub">{cat.sub}</span>
                         </div>
-                        <div className="estate-category-meta">
-                          <div className="estate-category-text">
-                            <span className="estate-category-title">{cat.label}</span>
-                            <span className="estate-category-sub">{cat.sub}</span>
-                          </div>
-                          <span className="estate-category-cta" aria-hidden="true">
-                            <ChevronRight size={17} strokeWidth={2.5} />
-                          </span>
-                        </div>
-                      </button>
-                    );
-                  })}
+                        <span className="estate-category-cta" aria-hidden="true">
+                          <ChevronRight size={17} strokeWidth={2.5} />
+                        </span>
+                      </div>
+                    </button>
+                  ))}
                 </div>
               </div>
-
-              {/* Dynamic Section Heading */}
-              <div id="store-collection-results" className="section-head text-center" style={{ marginBottom: '1.4rem', scrollMarginTop: '95px' }}>
-                <h2 className="section-title">
-                  {activeCategory === 'coffee' && 'Malenadu Premium Coffee Collection'}
-                  {activeCategory === 'tea' && 'Kelagur Garden Fresh Tea Collection'}
-                  {activeCategory === 'pepper' && 'Malenadu Black Pepper Collection'}
-                  {activeCategory === 'combos' && 'Build Your Custom Estate Combo'}
-                </h2>
-                <p className="section-subtitle">
-                  {activeCategory === 'coffee' && 'Experience the rich aroma of handpicked single-estate beans from the hills of Chikkamagaluru.'}
-                  {activeCategory === 'tea' && 'The taste of tradition and freshness from the heritage Kelagur Tea Estate in Javali, Chikkamagaluru.'}
-                  {activeCategory === 'pepper' && 'Authentic, pungent organic Tellicherry black pepper hand-harvested from our canopy shade trees.'}
-                  {activeCategory === 'combos' && 'Select your preferred single-estate coffee roast and estate pepper size below to create your custom value combo.'}
-                </p>
-              </div>
-
-              {/* Section Body: Custom Combo Studio vs Products Grid */}
-              {activeCategory === 'combos' ? (
-                <Suspense fallback={
-                  <div style={{ minHeight: '320px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                    <div style={{ width: '32px', height: '32px', border: '3px solid #C88A3E', borderTopColor: 'transparent', borderRadius: '50%', animation: 'spin 0.8s linear infinite' }} />
-                  </div>
-                }>
-                  <CustomComboBuilder
-                    coffeeProducts={coffeeProducts}
-                    pepperProducts={pepperProducts}
-                    onAddToCart={handleAddToCart}
-                    onBuyNow={handleBuyNow}
-                  />
-                </Suspense>
-              ) : (() => {
-                const currentList = activeCategory === 'coffee'
-                  ? coffeeProducts
-                  : (activeCategory === 'tea' ? teaProducts : pepperProducts);
-
-                if (currentList.length === 0) {
-                  return (
-                    <div style={{ textAlign: 'center', padding: '3rem 1rem', color: '#78716C' }}>
-                      <p style={{ fontSize: '1.1rem' }}>No products available in this category at the moment.</p>
-                    </div>
-                  );
-                }
-
-                return (
-                  <div className={`products-grid ${currentList.length === 1 ? 'single-item' : ''}`}>
-                    {currentList.map(product => (
-                      <ProductCard
-                        key={product.id}
-                        product={product}
-                        onAddToCart={handleAddToCart}
-                        onBuyNow={handleBuyNow}
-                        isWishlisted={wishlist.some(w => w.id === product.id)}
-                        onToggleWishlist={toggleWishlist}
-                        onImageClick={setFullscreenImage}
-                        onOpenDetails={setActiveDetailsProduct}
-                        onShareProduct={handleShareProduct}
-                      />
-                    ))}
-                  </div>
-                );
-              })()}
-
             </div>
           </section>
 
