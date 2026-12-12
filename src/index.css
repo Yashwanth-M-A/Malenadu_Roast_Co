@@ -3112,47 +3112,48 @@ button { cursor: pointer; font-family: var(--font-sans); border: none; outline: 
     margin-bottom: 1.5rem;
   }
   .estate-category-showcase-header {
-    margin-bottom: 1rem;
+    margin-bottom: 1.15rem;
   }
   .estate-category-eyebrow {
-    font-size: 0.65rem;
-    letter-spacing: 2px;
+    font-size: 0.68rem;
+    letter-spacing: 2.2px;
   }
   .estate-category-heading {
-    font-size: 1.35rem;
+    font-size: 1.45rem;
   }
   .estate-category-grid {
-    gap: 1rem 0.75rem;
+    grid-template-columns: 1fr;
+    gap: 1.45rem;
   }
   .estate-category-media {
-    border-radius: 12px;
+    border-radius: 14px;
   }
   .estate-category-badge {
-    top: 8px;
-    right: 8px;
-    padding: 3px 8px;
-    font-size: 0.6rem;
-    gap: 3px;
+    top: 10px;
+    right: 10px;
+    padding: 4px 10px;
+    font-size: 0.68rem;
+    gap: 4px;
   }
   .estate-category-meta {
-    padding: 0.55rem 0.1rem 0.1rem 0.1rem;
-    gap: 0.4rem;
+    padding: 0.7rem 0.2rem 0.1rem 0.2rem;
+    gap: 0.6rem;
   }
   .estate-category-title {
-    font-size: 0.92rem;
+    font-size: 1.12rem;
   }
   .estate-category-sub {
-    font-size: 0.72rem;
-    line-height: 1.3;
+    font-size: 0.84rem;
+    line-height: 1.35;
   }
   .estate-category-cta {
-    width: 26px;
-    height: 26px;
-    margin-top: 1px;
+    width: 32px;
+    height: 32px;
+    margin-top: 2px;
   }
   .estate-category-cta svg {
-    width: 14px;
-    height: 14px;
+    width: 16px;
+    height: 16px;
   }
 }
 
