@@ -447,6 +447,84 @@ export const DEFAULT_TEA_PRODUCTS = [
   outOfStock: p.outOfStock !== undefined ? p.outOfStock : false
 }));
 
+export const DEFAULT_SAMPLE_PRODUCTS = [
+  {
+    id: 22,
+    name: 'Malenadu Discovery Tasting Box',
+    price: '599',
+    weight: '600g (6 × 100g)',
+    description: 'Try all 5 Chikkamagaluru single-estate coffees plus Kelagur Garden Fresh tea in six 100g packs.',
+    details: 'Not sure which Malenadu roast suits your palate? Experience our entire Chikkamagaluru harvest in one curated tasting box. Includes 100g aroma-sealed sample pouches of all 5 signature coffee varieties and 100g of Kelagur Garden Fresh estate tea — 600g total.',
+    rating: 4.9,
+    reviews: 94,
+    badge: '6 × 100g Tasting Box',
+    image: '/assets/images/category_samples_showcase.webp',
+    images: [
+      '/assets/images/category_samples_showcase.webp',
+      '/assets/images/malenadu_full_lineup.jpg',
+      '/assets/images/kelagur_tea_front.jpg'
+    ],
+    variants: [
+      {
+        weight: '600g (6 × 100g)',
+        price: '599',
+        image: '/assets/images/category_samples_showcase.webp',
+        backImage: '/assets/images/malenadu_full_lineup.jpg'
+      }
+    ],
+    sampleItems: [
+      { name: 'Malenadu Estate Reserve', weight: '100g', tag: '70:30 Filter Blend', notes: 'Smooth, traditional everyday cup', image: '/assets/images/estate_reserve_front.jpg' },
+      { name: 'Highland Signature Reserve', weight: '100g', tag: '80:20 Estate Roast', notes: 'Rich crema & bold chocolatey warmth', image: '/assets/images/highland_signature_front.jpg' },
+      { name: 'Imperial Heritage Reserve', weight: '100g', tag: '85:15 Heirloom Blend', notes: 'Aromatic roasted cacao & velvet body', image: '/assets/images/imperial_heritage_front.jpg' },
+      { name: 'Peaberry Grand Cru Royale', weight: '100g', tag: '100% Pure Peaberry', notes: 'Bright berry sweetness & citrus spice', image: '/assets/images/peaberry_grand_cru_front.jpg' },
+      { name: 'Malenadu Signature Beans', weight: '100g', tag: '100% Whole Roasted Arabica', notes: 'Versatile single-estate whole beans', image: '/assets/images/signature_beans_front.jpg' },
+      { name: 'Kelagur Garden Fresh Tea', weight: '100g', tag: 'Heritage Estate Tea', notes: 'Brisk, fragrant Javali estate liquor', image: '/assets/images/kelagur_tea_front.jpg' }
+    ],
+    specs: {
+      brand: 'Malenadu Roast Co. × Kelagur',
+      productType: '6-in-1 Estate Sample Pack',
+      totalWeight: '600g (Six × 100g Sealed Pouches)',
+      includedCoffees: 'All 5 Varieties (Estate 70:30, Highland 80:20, Imperial 85:15, Peaberry 100%, Signature Beans)',
+      includedTea: 'Kelagur Garden Fresh Tea (100g)',
+      deliveryKarnataka: '100% FREE Delivery across Karnataka',
+      deliveryOtherStates: '₹40 Flat Extra Delivery Charge for Other States',
+      shelfLife: 'Roasted & Packed Fresh Upon Order'
+    },
+    whySpecial: 'Designed specifically for first-time buyers, gifting, and families wanting to compare every Malenadu roast side-by-side before ordering full 1kg packs. Enjoy complimentary delivery anywhere in Karnataka or a nominal ₹40 courier fee across all other Indian states.',
+    brewingGuide: {
+      title: 'How to Host Your Home Coffee & Tea Tasting',
+      equipment: 'South Indian Brass Filter / French Press / Tea Pan',
+      ratio: '10g coffee per 100ml water • 2.5g tea per 150ml cup',
+      brewTime: '12–15 mins decoction drip • 3 mins tea steep',
+      steps: [
+        'Start by tasting Malenadu Estate Reserve (70:30) and Highland Signature (80:20) with hot farm-fresh milk to compare sweetness vs body.',
+        'Brew Imperial Heritage (85:15) for rich frothy morning filter kaapi.',
+        'Grind a fresh spoon of Malenadu Signature Beans or brew Peaberry Grand Cru black to appreciate bright Western Ghats berry notes.',
+        'Steep Kelagur Garden Fresh Tea for a crisp, aromatic evening chai or golden black tea.'
+      ]
+    },
+    faqs: [
+      {
+        q: 'What comes inside the ₹599 Sample Discovery Box?',
+        a: 'You receive 6 separate 100g freshness-sealed pouches (600g total): all 5 of our signature coffees (Estate Reserve, Highland Signature, Imperial Heritage, Peaberry Grand Cru Royale, and Signature Whole Beans) plus 1 sample pouch of Kelagur Garden Fresh Tea.'
+      },
+      {
+        q: 'Is delivery free for the Sample Pack?',
+        a: 'Yes! Delivery is 100% FREE across all pincodes in Karnataka. For deliveries outside Karnataka (other Indian states), a nominal ₹40 delivery charge applies.'
+      },
+      {
+        q: 'Are taxes included in ₹599?',
+        a: 'Yes, ₹599 is inclusive of all statutory 5% GST taxes.'
+      }
+    ]
+  }
+].map(p => ({
+  ...p,
+  category: 'samples',
+  stock: p.stock !== undefined ? p.stock : 60,
+  outOfStock: p.outOfStock !== undefined ? p.outOfStock : false
+}));
+
 export const DEFAULT_COMBO_PRODUCTS = [
   {
     id: 6,
@@ -530,28 +608,28 @@ const safeStorage = {
   setItem: (k, v) => { if (typeof window !== 'undefined' && window.localStorage) window.localStorage.setItem(k, v); }
 };
 
-// Helper: Filter out 250g variants (Only for Coffee products; Pepper and Tea MUST retain their weights)
-const filter250g = (variants, isPepperOrTea = false) => {
+// Helper: Filter out 250g variants (Only for Coffee products; Pepper, Tea, and Samples retain their weights)
+const filter250g = (variants, isSpecialCategory = false) => {
   if (!Array.isArray(variants)) return [];
-  if (isPepperOrTea) return variants;
+  if (isSpecialCategory) return variants;
   return variants.filter(v => (v.weight || '').trim() !== '250g');
 };
 
-const DATA_VERSION = 'v16_kelagur_tea_two_images';
+const DATA_VERSION = 'v17_discovery_samples_box';
 
 // Helper: Merge rich specs & faqs into stored items, ensuring roaster specs are strictly authoritative
 const mergeProductMetadata = (storedList, defaultList, categoryKey = '') => {
-  const isPepperOrTeaCategory = categoryKey === 'pepper' || categoryKey === 'tea';
+  const isSpecialCategory = categoryKey === 'pepper' || categoryKey === 'tea' || categoryKey === 'samples';
   if (!Array.isArray(storedList)) {
     return defaultList.map(d => {
-      const isSpecial = isPepperOrTeaCategory || (d.category === 'pepper' || d.category === 'tea');
+      const isSpecial = isSpecialCategory || (d.category === 'pepper' || d.category === 'tea' || d.category === 'samples');
       return { ...d, variants: filter250g(d.variants, isSpecial) };
     });
   }
   const sanitizedStored = storedList.filter(item => item && String(item.id) !== '99' && !String(item.name || '').includes('Payment Verification'));
   const merged = sanitizedStored.map(item => {
     const defaultMatch = defaultList.find(d => String(d.id) === String(item.id) || d.name === item.name);
-    const isSpecial = isPepperOrTeaCategory || (item.category === 'pepper' || item.category === 'tea') || (defaultMatch && (defaultMatch.category === 'pepper' || defaultMatch.category === 'tea'));
+    const isSpecial = isSpecialCategory || (item.category === 'pepper' || item.category === 'tea' || item.category === 'samples') || (defaultMatch && (defaultMatch.category === 'pepper' || defaultMatch.category === 'tea' || defaultMatch.category === 'samples'));
     if (!defaultMatch) {
       return {
         ...item,
@@ -585,7 +663,7 @@ const mergeProductMetadata = (storedList, defaultList, categoryKey = '') => {
   defaultList.forEach(d => {
     const exists = merged.some(m => String(m.id) === String(d.id) || m.name === d.name);
     if (!exists) {
-      const isSpecial = isPepperOrTeaCategory || (d.category === 'pepper' || d.category === 'tea');
+      const isSpecial = isSpecialCategory || (d.category === 'pepper' || d.category === 'tea' || d.category === 'samples');
       merged.push({ ...d, variants: filter250g(d.variants, isSpecial) });
     }
   });
@@ -606,6 +684,7 @@ export const getStoredProducts = () => {
           coffee: mergeProductMetadata(parsed.coffee, DEFAULT_COFFEE_PRODUCTS, 'coffee'),
           tea: mergeProductMetadata(parsed.tea, DEFAULT_TEA_PRODUCTS, 'tea'),
           pepper: mergeProductMetadata(parsed.pepper, DEFAULT_PEPPER_PRODUCTS, 'pepper'),
+          samples: mergeProductMetadata(parsed.samples, DEFAULT_SAMPLE_PRODUCTS, 'samples'),
           combos: mergeProductMetadata(parsed.combos, DEFAULT_COMBO_PRODUCTS, 'combos')
         };
       }
@@ -619,6 +698,7 @@ export const getStoredProducts = () => {
     coffee: DEFAULT_COFFEE_PRODUCTS,
     tea: DEFAULT_TEA_PRODUCTS,
     pepper: DEFAULT_PEPPER_PRODUCTS,
+    samples: DEFAULT_SAMPLE_PRODUCTS,
     combos: DEFAULT_COMBO_PRODUCTS
   };
   try {
@@ -642,10 +722,15 @@ export const saveStoredProducts = (products) => {
   }
 };
 
+// Category key helper
+const resolveCatKey = (category) => (
+  ['pepper', 'tea', 'samples', 'combos'].includes(category) ? category : 'coffee'
+);
+
 // Add a new product to a category
 export const addStoreProduct = (category, productData) => {
   const current = getStoredProducts();
-  const catKey = category === 'pepper' ? 'pepper' : category === 'tea' ? 'tea' : category === 'combos' ? 'combos' : 'coffee';
+  const catKey = resolveCatKey(category);
   
   const newProduct = {
     id: 'prod_' + Date.now(),
@@ -673,7 +758,7 @@ export const addStoreProduct = (category, productData) => {
 // Update an existing product (stock, outOfStock, price, etc.)
 export const updateStoreProduct = (category, productId, updates) => {
   const current = getStoredProducts();
-  const catKey = category === 'pepper' ? 'pepper' : category === 'tea' ? 'tea' : category === 'combos' ? 'combos' : 'coffee';
+  const catKey = resolveCatKey(category);
 
   current[catKey] = current[catKey].map(p => {
     if (String(p.id) === String(productId)) {
@@ -689,7 +774,7 @@ export const updateStoreProduct = (category, productId, updates) => {
 // Toggle In Stock / Out of Stock
 export const toggleStoreProductStock = (category, productId) => {
   const current = getStoredProducts();
-  const catKey = category === 'pepper' ? 'pepper' : category === 'tea' ? 'tea' : category === 'combos' ? 'combos' : 'coffee';
+  const catKey = resolveCatKey(category);
 
   current[catKey] = current[catKey].map(p => {
     if (String(p.id) === String(productId)) {
@@ -710,7 +795,7 @@ export const toggleStoreProductStock = (category, productId) => {
 // Update stock quantity
 export const updateStoreProductQty = (category, productId, newQty) => {
   const current = getStoredProducts();
-  const catKey = category === 'pepper' ? 'pepper' : category === 'tea' ? 'tea' : category === 'combos' ? 'combos' : 'coffee';
+  const catKey = resolveCatKey(category);
   const qtyNum = Math.max(0, parseInt(newQty, 10) || 0);
 
   current[catKey] = current[catKey].map(p => {
@@ -731,7 +816,7 @@ export const updateStoreProductQty = (category, productId, newQty) => {
 // Delete a product permanently
 export const deleteStoreProduct = (category, productId) => {
   const current = getStoredProducts();
-  const catKey = category === 'pepper' ? 'pepper' : category === 'tea' ? 'tea' : category === 'combos' ? 'combos' : 'coffee';
+  const catKey = resolveCatKey(category);
 
   current[catKey] = current[catKey].filter(p => String(p.id) !== String(productId));
   saveStoredProducts(current);

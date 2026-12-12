@@ -3274,6 +3274,405 @@ button { cursor: pointer; font-family: var(--font-sans); border: none; outline: 
 }
 
 /* ============================================================
+   5TH CATEGORY CARD (FEATURED 6-IN-1 DISCOVERY SAMPLES BANNER)
+   ============================================================ */
+.estate-featured-samples {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 2rem;
+  align-items: center;
+  background: linear-gradient(135deg, #18110C 0%, #261911 58%, #342116 100%);
+  border: 1.5px solid rgba(200, 147, 90, 0.48);
+  border-radius: 20px;
+  padding: 1.5rem;
+  box-shadow: 0 20px 44px rgba(24, 17, 12, 0.22);
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.estate-featured-samples:hover {
+  transform: translateY(-4px);
+  border-color: #E8CA80;
+  box-shadow: 0 26px 54px rgba(24, 17, 12, 0.3);
+}
+
+.estate-featured-samples-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1.5px solid rgba(232, 202, 128, 0.35);
+  background: #0F0906;
+}
+
+.estate-featured-samples-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.estate-featured-samples:hover .estate-featured-samples-media img {
+  transform: scale(1.04);
+}
+
+.estate-featured-price-pill {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: rgba(24, 17, 12, 0.9);
+  color: #E8CA80;
+  border: 1px solid rgba(232, 202, 128, 0.6);
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+}
+
+.estate-featured-samples-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  color: #FAF7F2;
+  padding-right: 0.5rem;
+}
+
+.estate-featured-tag {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(232, 202, 128, 0.14);
+  border: 1px solid rgba(232, 202, 128, 0.45);
+  color: #E8CA80;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+
+.estate-featured-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.35rem, 2.4vw, 2rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: #FFFFFF;
+  margin: 0;
+}
+
+.estate-featured-desc {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: rgba(250, 247, 242, 0.84);
+  margin: 0;
+}
+
+.estate-featured-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.estate-featured-chip {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #F4EFEA;
+}
+
+.estate-featured-chip.free-ka {
+  background: rgba(22, 163, 74, 0.22);
+  border-color: rgba(74, 222, 128, 0.45);
+  color: #86EFAC;
+  font-weight: 700;
+}
+
+.estate-featured-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 0.35rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(232, 202, 128, 0.2);
+}
+
+.estate-featured-price-block {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.estate-featured-price {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: #E8CA80;
+}
+
+.estate-featured-price-sub {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.78rem;
+  color: rgba(250, 247, 242, 0.75);
+}
+
+.estate-featured-cta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.7rem 1.35rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #C8935A 0%, #E8CA80 100%);
+  color: #18110C;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.84rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  box-shadow: 0 8px 20px rgba(200, 147, 90, 0.32);
+  transition: transform 0.25s ease;
+}
+
+.estate-featured-samples:hover .estate-featured-cta-pill {
+  transform: translateX(3px);
+}
+
+/* ============================================================
+   DEDICATED SAMPLES DISCOVERY PAGE (#samples)
+   ============================================================ */
+.samples-studio-hero {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 2.25rem;
+  align-items: stretch;
+  background: #FFFFFF;
+  border: 1.5px solid rgba(200, 147, 90, 0.32);
+  border-radius: 22px;
+  padding: 1.75rem;
+  box-shadow: 0 20px 46px rgba(24, 17, 12, 0.1);
+  margin-bottom: 2.75rem;
+}
+
+.samples-gallery-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.samples-main-photo {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #18110C;
+  cursor: zoom-in;
+  border: 1px solid rgba(140, 98, 57, 0.2);
+}
+
+.samples-main-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.samples-thumb-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.65rem;
+}
+
+.samples-thumb-btn {
+  padding: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 2px solid transparent;
+  background: #FAF7F2;
+  cursor: pointer;
+  aspect-ratio: 4 / 3;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.samples-thumb-btn.active {
+  border-color: #C8935A;
+}
+
+.samples-thumb-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.samples-details-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.1rem;
+}
+
+.samples-delivery-box {
+  background: linear-gradient(135deg, #F0FDF4 0%, #FAF7F2 100%);
+  border: 1.5px solid #BBF7D0;
+  border-radius: 14px;
+  padding: 0.9rem 1.05rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.samples-delivery-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.samples-inside-header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 1.75rem auto;
+}
+
+.samples-inside-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.samples-mini-card {
+  background: #FFFFFF;
+  border: 1.5px solid rgba(140, 98, 57, 0.18);
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 8px 22px rgba(24, 17, 12, 0.06);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.samples-mini-card:hover {
+  transform: translateY(-4px);
+  border-color: #C8935A;
+  box-shadow: 0 14px 30px rgba(24, 17, 12, 0.12);
+}
+
+.samples-mini-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: #FAF7F2;
+  overflow: hidden;
+}
+
+.samples-mini-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.samples-mini-weight {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: #18110C;
+  color: #E8CA80;
+  border: 1px solid rgba(232, 202, 128, 0.5);
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.samples-mini-body {
+  padding: 1rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.samples-mini-tag {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: #8C6239;
+}
+
+.samples-mini-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.06rem;
+  font-weight: 700;
+  color: #18110C;
+  margin: 0;
+}
+
+.samples-mini-notes {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.82rem;
+  color: #6B584C;
+  margin: 0;
+  line-height: 1.4;
+}
+
+@media (max-width: 900px) {
+  .estate-featured-samples,
+  .samples-studio-hero {
+    grid-template-columns: 1fr;
+    gap: 1.35rem;
+  }
+  .samples-inside-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .estate-featured-samples {
+    padding: 1rem;
+    border-radius: 16px;
+  }
+  .estate-featured-samples-body {
+    padding-right: 0;
+    gap: 0.65rem;
+  }
+  .estate-featured-cta-pill {
+    width: 100%;
+    justify-content: center;
+  }
+  .samples-studio-hero {
+    padding: 1.1rem;
+    border-radius: 16px;
+  }
+  .samples-inside-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+
+/* ============================================================
    ARAKU-STYLE PILL CATEGORY SELECTOR & MOBILE STOREFRONT POLISH
    ============================================================ */
 .araku-category-pill-wrapper {

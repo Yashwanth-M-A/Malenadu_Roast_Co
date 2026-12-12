@@ -145,7 +145,9 @@ const Header = ({
     const query = searchQuery.toLowerCase().trim();
     let targetSection = null;
 
-    if (query.includes('tea') || query.includes('kelagur') || query.includes('kelgur') || query.includes('chai') || query.includes('leaf') || query.includes('leaves')) {
+    if (query.includes('sample') || query.includes('tasting') || query.includes('trial') || query.includes('kit') || query.includes('599')) {
+      targetSection = 'samples';
+    } else if (query.includes('tea') || query.includes('kelagur') || query.includes('kelgur') || query.includes('chai') || query.includes('leaf') || query.includes('leaves')) {
       targetSection = 'tea';
     } else if (query.includes('coffee') || query.includes('arabica') || query.includes('bean') || query.includes('roast') || query.includes('powder') || query.includes('chicory') || query.includes('blend')) {
       targetSection = 'coffee';
@@ -173,7 +175,7 @@ const Header = ({
       targetSection = 'home';
     }
 
-    if (['coffee', 'tea', 'pepper', 'combos'].includes(targetSection) && setCurrentPage) {
+    if (['coffee', 'tea', 'pepper', 'samples', 'combos'].includes(targetSection) && setCurrentPage) {
       setCurrentPage(targetSection);
       window.location.hash = targetSection;
       window.scrollTo(0, 0);
@@ -209,7 +211,7 @@ const Header = ({
   const handleNavClick = (e, targetHash) => {
     setMobileMenuOpen(false);
     const id = targetHash.replace('#', '');
-    if (['coffee', 'tea', 'pepper', 'combos'].includes(id) && setCurrentPage) {
+    if (['coffee', 'tea', 'pepper', 'samples', 'combos'].includes(id) && setCurrentPage) {
       e.preventDefault();
       setCurrentPage(id);
       window.location.hash = targetHash;
@@ -247,6 +249,7 @@ const Header = ({
             <a href="#coffee" onClick={(e) => handleNavClick(e, '#coffee')}>Coffee</a>
             <a href="#tea" onClick={(e) => handleNavClick(e, '#tea')}>Tea</a>
             <a href="#pepper" onClick={(e) => handleNavClick(e, '#pepper')}>Pepper</a>
+            <a href="#samples" onClick={(e) => handleNavClick(e, '#samples')}>Samples</a>
             <a href="#process" onClick={(e) => handleNavClick(e, '#process')}>Our Origins</a>
             <a href="#story" onClick={(e) => handleNavClick(e, '#story')}>Story</a>
             <a href="#partner-with-us" onClick={(e) => handleNavClick(e, '#partner-with-us')}>Partnership</a>
@@ -6523,7 +6526,32 @@ const CartSidebar = ({ isOpen, onClose, cart, updateQuantity, onCheckout, onAddT
 
             {/* Dynamic Free Delivery Progress Bar & Tier Gauge */}
             {cart.length > 0 && (
-              shippingDetails.hasTea ? (
+              shippingDetails.hasOnlySamples ? (
+                <div style={{
+                  background: 'linear-gradient(135deg, #F0FDF4 0%, #FAF8F5 100%)',
+                  borderBottom: '1px solid #BBF7D0',
+                  padding: '0.85rem 1.25rem',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: '8px'
+                }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    <Truck size={16} color="#16a34a" />
+                    <div>
+                      <div style={{ fontWeight: 700, color: '#14532d', fontSize: '0.82rem' }}>
+                        Sample Discovery Box Delivery
+                      </div>
+                      <div style={{ fontSize: '0.74rem', color: '#15803d' }}>
+                        FREE across Karnataka &bull; ₹40 flat extra for other states
+                      </div>
+                    </div>
+                  </div>
+                  <span style={{ fontSize: '0.7rem', background: '#16a34a', color: '#ffffff', padding: '2px 8px', borderRadius: '4px', fontWeight: 700, whiteSpace: 'nowrap' }}>
+                    FREE IN KA
+                  </span>
+                </div>
+              ) : shippingDetails.hasTea ? (
                 <div style={{
                   background: 'linear-gradient(135deg, #FAF8F5 0%, #F3EFEA 100%)',
                   borderBottom: '1px solid rgba(200, 147, 90, 0.3)',
@@ -9493,27 +9521,37 @@ const CheckoutModal = ({
                       letterSpacing: '0.4px',
                       textTransform: 'uppercase'
                     }}>
-                      {shippingFee === 0 ? '✓ Free Delivery' : (shippingInfo.hasTea ? 'Standard Delivery' : `Save ₹${shippingInfo.standardFee} Shipping`)}
+                      {shippingInfo.hasOnlySamples
+                        ? (shippingFee === 0 ? '✓ Free Karnataka Delivery' : 'Other States Sample Rate')
+                        : (shippingFee === 0 ? '✓ Free Delivery' : (shippingInfo.hasTea ? 'Standard Delivery' : `Save ₹${shippingInfo.standardFee} Shipping`))}
                     </span>
                     <span style={{ fontSize: '0.75rem', fontWeight: 800, color: shippingFee === 0 ? '#166534' : '#92400e' }}>
-                      {shippingFee === 0 ? `SAVED ₹${shippingInfo.standardFee}` : `DELIVERY: ₹${shippingInfo.standardFee} (${shippingInfo.isKarnataka ? 'Karnataka' : 'Other States'})`}
+                      {shippingInfo.hasOnlySamples
+                        ? (shippingFee === 0 ? 'SAVED ₹40 (KARNATAKA FREE)' : 'DELIVERY: ₹40 (Other States)')
+                        : (shippingFee === 0 ? `SAVED ₹${shippingInfo.standardFee}` : `DELIVERY: ₹${shippingInfo.standardFee} (${shippingInfo.isKarnataka ? 'Karnataka' : 'Other States'})`)}
                     </span>
                   </div>
 
                   <h3 style={{ margin: '0 0 4px', fontSize: '1.05rem', color: shippingFee === 0 ? '#065f46' : '#78350f', fontWeight: 800 }}>
-                    {shippingFee === 0 ? 'Complimentary Free Delivery Unlocked' : (shippingInfo.hasTea ? 'Estate Package Dispatch' : 'Add more items to unlock FREE Delivery')}
+                    {shippingInfo.hasOnlySamples
+                      ? (shippingFee === 0 ? 'Sample Box FREE Delivery Unlocked (Karnataka)' : 'Sample Box Express Dispatch (+₹40 Other States)')
+                      : (shippingFee === 0 ? 'Complimentary Free Delivery Unlocked' : (shippingInfo.hasTea ? 'Estate Package Dispatch' : 'Add more items to unlock FREE Delivery'))}
                   </h3>
 
                   <p style={{ margin: 0, fontSize: '0.78rem', color: shippingFee === 0 ? '#047857' : '#92400e', lineHeight: 1.35 }}>
-                    {shippingFee === 0
-                      ? 'Your order qualifies for complimentary Pan-India Delivery!'
-                      : (shippingInfo.hasTea
-                          ? 'Order dispatched directly from the Chikkamagaluru estate via express courier.'
-                          : 'Add 1 more item below to unlock 100% FREE Delivery on this order.')}
+                    {shippingInfo.hasOnlySamples
+                      ? (shippingFee === 0
+                          ? 'Your 6 x 100g Sample Tasting Box qualifies for 100% FREE delivery inside Karnataka.'
+                          : 'An extra ₹40 delivery charge applies for addresses outside Karnataka (Karnataka is FREE).')
+                      : (shippingFee === 0
+                          ? 'Your order qualifies for complimentary Pan-India Delivery!'
+                          : (shippingInfo.hasTea
+                              ? 'Order dispatched directly from the Chikkamagaluru estate via express courier.'
+                              : 'Add 1 more item below to unlock 100% FREE Delivery on this order.'))}
                   </p>
 
                   {/* Flipkart Progress Bar */}
-                  {!shippingInfo.hasTea && (
+                  {!shippingInfo.hasTea && !shippingInfo.hasOnlySamples && (
                     <>
                       <div style={{ marginTop: '10px', background: shippingFee === 0 ? 'rgba(22, 163, 74, 0.2)' : 'rgba(217, 119, 6, 0.15)', height: '6px', borderRadius: '4px', overflow: 'hidden' }}>
                         <div style={{
@@ -10087,9 +10125,13 @@ const CheckoutModal = ({
                     <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.82rem', color: '#4b5563', marginBottom: 4 }}>
                       <span>Delivery / Shipping:</span>
                       {shippingFee === 0 ? (
-                        <span style={{ color: '#059669', fontWeight: 800 }}>FREE (Express Delivery)</span>
+                        <span style={{ color: '#059669', fontWeight: 800 }}>
+                          {shippingInfo.hasOnlySamples ? 'FREE (Karnataka Sample Offer)' : 'FREE (Express Delivery)'}
+                        </span>
                       ) : (
-                        <span style={{ color: '#92400e', fontWeight: 700 }}>₹{shippingFee.toFixed(0)} <small style={{ color: '#6b7280' }}>({shippingInfo.isKarnataka ? 'Karnataka ₹44' : 'Interstate ₹84'})</small></span>
+                        <span style={{ color: '#92400e', fontWeight: 700 }}>
+                          ₹{shippingFee.toFixed(0)} <small style={{ color: '#6b7280' }}>({shippingInfo.hasOnlySamples ? 'Other States Sample Rate ₹40' : (shippingInfo.isKarnataka ? 'Karnataka ₹44' : 'Interstate ₹84')})</small>
+                        </span>
                       )}
                     </div>
                   </div>
@@ -10399,7 +10441,7 @@ const PromotionalCarousel = () => {
       }
       return;
     }
-    if (link === '#tea' || link === '#coffee' || link === '#pepper' || link === '#combos') {
+    if (link === '#tea' || link === '#coffee' || link === '#pepper' || link === '#samples' || link === '#combos') {
       window.location.hash = link;
       window.scrollTo(0, 0);
       return;
@@ -10990,6 +11032,11 @@ const CATEGORY_PAGE_META = {
     eyebrow: 'Curated Estate Pairings',
     title: 'Build Your Custom Estate Combo',
     subtitle: 'Select your preferred single-estate coffee roast and estate pepper size below to create your custom value combo.'
+  },
+  samples: {
+    eyebrow: '6-in-1 Estate Tasting Box • 6 × 100g Packs',
+    title: 'Malenadu Discovery Sample Pack',
+    subtitle: 'Taste all 5 signature Chikkamagaluru coffees plus Kelagur Garden Fresh tea in one curated ₹599 box before committing to full 1kg packs.'
   }
 };
 
@@ -11000,6 +11047,7 @@ const CategoryPage = ({
   coffeeProducts,
   teaProducts,
   pepperProducts,
+  sampleProducts = [],
   wishlist,
   onToggleWishlist,
   onAddToCart,
@@ -11008,10 +11056,16 @@ const CategoryPage = ({
   onImageClick,
   onShareProduct
 }) => {
+  const [samplePhotoIdx, setSamplePhotoIdx] = useState(0);
+  const [sampleGrind, setSampleGrind] = useState('South Indian Filter Grind');
+  const [sampleRegionPreview, setSampleRegionPreview] = useState('karnataka');
+
   const meta = CATEGORY_PAGE_META[category] || CATEGORY_PAGE_META.coffee;
   const currentList = category === 'coffee'
     ? coffeeProducts
-    : (category === 'tea' ? teaProducts : pepperProducts);
+    : (category === 'tea' ? teaProducts : (category === 'samples' ? sampleProducts : pepperProducts));
+  const sampleBox = sampleProducts[0] || null;
+  const samplePhotos = sampleBox?.images || ['/assets/images/category_samples_showcase.webp'];
 
   return (
     <section className="category-page-section">
@@ -11027,6 +11081,7 @@ const CategoryPage = ({
               { id: 'coffee', label: 'Premium Coffee' },
               { id: 'tea', label: 'Premium Tea' },
               { id: 'pepper', label: 'Black Pepper' },
+              { id: 'samples', label: 'Samples (6×100g)' },
               { id: 'combos', label: 'Exclusive Combos' }
             ].map(tab => (
               <button
@@ -11049,7 +11104,309 @@ const CategoryPage = ({
           <p className="section-subtitle">{meta.subtitle}</p>
         </div>
 
-        {category === 'combos' ? (
+        {category === 'samples' && sampleBox ? (
+          <div>
+            {/* Luxury Discovery Sample Box Hero Studio */}
+            <div className="samples-studio-hero">
+              <div className="samples-gallery-col">
+                <div
+                  className="samples-main-photo"
+                  onClick={() => onImageClick && onImageClick({ images: samplePhotos, index: samplePhotoIdx })}
+                  title="Click to inspect full image"
+                >
+                  <img
+                    src={samplePhotos[samplePhotoIdx] || sampleBox.image}
+                    alt={sampleBox.name}
+                  />
+                  <span style={{
+                    position: 'absolute',
+                    top: '14px',
+                    left: '14px',
+                    background: 'rgba(24, 17, 12, 0.9)',
+                    color: '#E8CA80',
+                    border: '1px solid rgba(232, 202, 128, 0.5)',
+                    padding: '5px 12px',
+                    borderRadius: '999px',
+                    fontSize: '0.72rem',
+                    fontWeight: 800,
+                    letterSpacing: '0.6px'
+                  }}>
+                    6 × 100G (600G TOTAL)
+                  </span>
+                  <span style={{
+                    position: 'absolute',
+                    bottom: '12px',
+                    right: '12px',
+                    background: 'rgba(24, 17, 12, 0.78)',
+                    color: '#FFFFFF',
+                    padding: '5px 10px',
+                    borderRadius: '999px',
+                    fontSize: '0.72rem',
+                    fontWeight: 600,
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '4px'
+                  }}>
+                    <Maximize2 size={12} /> Zoom
+                  </span>
+                </div>
+
+                {samplePhotos.length > 1 && (
+                  <div className="samples-thumb-row">
+                    {samplePhotos.map((imgUrl, idx) => (
+                      <button
+                        key={imgUrl + idx}
+                        type="button"
+                        className={`samples-thumb-btn ${samplePhotoIdx === idx ? 'active' : ''}`}
+                        onClick={() => setSamplePhotoIdx(idx)}
+                      >
+                        <img src={imgUrl} alt={`${sampleBox.name} view ${idx + 1}`} />
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              <div className="samples-details-col">
+                <div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', marginBottom: '0.6rem' }}>
+                    <span style={{
+                      background: '#18110C',
+                      color: '#E8CA80',
+                      padding: '4px 10px',
+                      borderRadius: '6px',
+                      fontSize: '0.72rem',
+                      fontWeight: 800,
+                      letterSpacing: '1px',
+                      textTransform: 'uppercase'
+                    }}>
+                      5 Coffees + 1 Kelagur Tea
+                    </span>
+                    <span style={{
+                      background: '#F0FDF4',
+                      color: '#15803D',
+                      border: '1px solid #BBF7D0',
+                      padding: '4px 10px',
+                      borderRadius: '6px',
+                      fontSize: '0.72rem',
+                      fontWeight: 700
+                    }}>
+                      FREE Karnataka Delivery
+                    </span>
+                  </div>
+
+                  <h2 style={{
+                    fontFamily: '"Playfair Display", Georgia, serif',
+                    fontSize: 'clamp(1.45rem, 2.5vw, 1.95rem)',
+                    color: '#18110C',
+                    margin: '0 0 0.5rem 0',
+                    lineHeight: 1.2
+                  }}>
+                    {sampleBox.name}
+                  </h2>
+
+                  <p style={{
+                    fontFamily: 'Inter, sans-serif',
+                    fontSize: '0.94rem',
+                    color: '#5A4638',
+                    lineHeight: 1.55,
+                    margin: '0 0 1rem 0'
+                  }}>
+                    {sampleBox.details}
+                  </p>
+
+                  {/* Grind Choice for the Coffee Samples */}
+                  <div style={{ marginBottom: '1rem' }}>
+                    <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#18110C', textTransform: 'uppercase', letterSpacing: '0.8px', marginBottom: '6px' }}>
+                      Grind Preference (For Filter Coffee Samples)
+                    </div>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+                      {['South Indian Filter Grind', 'French Press / Coarse', 'Channi / Home Boil'].map(opt => (
+                        <button
+                          key={opt}
+                          type="button"
+                          onClick={() => setSampleGrind(opt)}
+                          style={{
+                            padding: '6px 12px',
+                            borderRadius: '8px',
+                            fontSize: '0.78rem',
+                            fontWeight: 600,
+                            cursor: 'pointer',
+                            border: sampleGrind === opt ? '1.5px solid #C8935A' : '1px solid #D6D3D1',
+                            background: sampleGrind === opt ? '#18110C' : '#FAF7F2',
+                            color: sampleGrind === opt ? '#E8CA80' : '#44403C'
+                          }}
+                        >
+                          {opt}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Transparent Delivery Charge Clarity Box */}
+                  <div className="samples-delivery-box">
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px', marginBottom: '4px' }}>
+                      <span style={{ fontSize: '0.74rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.8px', color: '#14532D', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                        <Truck size={15} color="#16A34A" /> Delivery Rate Checker (Samples Only)
+                      </span>
+                      <div style={{ display: 'inline-flex', background: '#FFFFFF', borderRadius: '999px', padding: '2px', border: '1px solid #BBF7D0' }}>
+                        {[
+                          { id: 'karnataka', label: 'Karnataka' },
+                          { id: 'other', label: 'Other States' }
+                        ].map(reg => (
+                          <button
+                            key={reg.id}
+                            type="button"
+                            onClick={() => setSampleRegionPreview(reg.id)}
+                            style={{
+                              padding: '3px 10px',
+                              borderRadius: '999px',
+                              border: 'none',
+                              fontSize: '0.72rem',
+                              fontWeight: 700,
+                              cursor: 'pointer',
+                              background: sampleRegionPreview === reg.id ? '#16A34A' : 'transparent',
+                              color: sampleRegionPreview === reg.id ? '#FFFFFF' : '#374151'
+                            }}
+                          >
+                            {reg.label}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="samples-delivery-row" style={{ color: '#15803D' }}>
+                      <span>Karnataka Delivery (All Pincodes):</span>
+                      <span style={{ background: '#DCFCE7', padding: '2px 8px', borderRadius: '6px' }}>100% FREE (₹0)</span>
+                    </div>
+                    <div className="samples-delivery-row" style={{ color: '#92400E' }}>
+                      <span>Other Indian States Delivery:</span>
+                      <span style={{ background: '#FEF3C7', padding: '2px 8px', borderRadius: '6px' }}>+₹40 Extra Delivery</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Price + Checkout Actions */}
+                <div style={{
+                  background: '#FAF7F2',
+                  border: '1px solid rgba(140, 98, 57, 0.22)',
+                  borderRadius: '14px',
+                  padding: '1.1rem'
+                }}>
+                  <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px', marginBottom: '0.85rem' }}>
+                    <div>
+                      <div style={{ display: 'flex', alignItems: 'baseline', gap: '10px' }}>
+                        <span style={{ fontFamily: 'Georgia, serif', fontSize: '2rem', fontWeight: 800, color: '#18110C' }}>
+                          ₹{sampleRegionPreview === 'karnataka' ? '599' : '639'}
+                        </span>
+                        <span style={{ fontSize: '0.84rem', color: '#6B584C', fontWeight: 600 }}>
+                          {sampleRegionPreview === 'karnataka' ? '(₹599 + FREE KA Delivery)' : '(₹599 Pack + ₹40 Other State Delivery)'}
+                        </span>
+                      </div>
+                      <div style={{ fontSize: '0.76rem', color: '#059669', fontWeight: 600 }}>
+                        Inclusive of 5% GST &bull; Six 100g Freshly Packed Pouches
+                      </div>
+                    </div>
+                  </div>
+
+                  <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+                    <button
+                      type="button"
+                      onClick={() => onBuyNow({ ...sampleBox, grind: sampleGrind }, sampleBox.weight, 1)}
+                      style={{
+                        flex: '1.3 1 180px',
+                        padding: '0.9rem 1.25rem',
+                        borderRadius: '10px',
+                        border: 'none',
+                        background: 'linear-gradient(135deg, #18110C 0%, #3A2316 100%)',
+                        color: '#E8CA80',
+                        fontSize: '0.9rem',
+                        fontWeight: 800,
+                        letterSpacing: '0.5px',
+                        cursor: 'pointer',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        gap: '8px',
+                        boxShadow: '0 8px 20px rgba(24, 17, 12, 0.22)'
+                      }}
+                    >
+                      <ShoppingBag size={17} />
+                      <span>Order Now — ₹599</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => onAddToCart({ ...sampleBox, grind: sampleGrind }, sampleBox.weight, 1)}
+                      style={{
+                        flex: '1 1 140px',
+                        padding: '0.9rem 1.15rem',
+                        borderRadius: '10px',
+                        border: '1.5px solid #18110C',
+                        background: '#FFFFFF',
+                        color: '#18110C',
+                        fontSize: '0.88rem',
+                        fontWeight: 700,
+                        cursor: 'pointer',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        gap: '6px'
+                      }}
+                    >
+                      <ShoppingCart size={16} />
+                      <span>Add to Cart</span>
+                    </button>
+                  </div>
+
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: '0.75rem', paddingTop: '0.65rem', borderTop: '1px dashed rgba(140, 98, 57, 0.22)' }}>
+                    <button
+                      type="button"
+                      onClick={() => onOpenDetails && onOpenDetails(sampleBox)}
+                      style={{ background: 'none', border: 'none', padding: 0, color: '#8C6239', fontSize: '0.8rem', fontWeight: 700, cursor: 'pointer', textDecoration: 'underline' }}
+                    >
+                      View Full Specs &amp; Brewing Guide
+                    </button>
+                    <button
+                      type="button"
+                      onClick={(e) => onShareProduct && onShareProduct(sampleBox, e)}
+                      style={{ background: 'none', border: 'none', padding: 0, color: '#5A4638', fontSize: '0.8rem', fontWeight: 600, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '4px' }}
+                    >
+                      <Share2 size={13} /> Share Box
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* What's Inside Your 6 x 100g Box Breakdown */}
+            <div className="samples-inside-header">
+              <span className="category-page-eyebrow">What Is Inside Every Box</span>
+              <h2 className="section-title" style={{ fontSize: 'clamp(1.45rem, 2.6vw, 2rem)' }}>
+                6 Handpicked 100g Packs Included
+              </h2>
+              <p className="section-subtitle">
+                Every coffee blend we roast plus our heritage Kelagur estate tea — individually sealed in 100g pouches.
+              </p>
+            </div>
+
+            <div className="samples-inside-grid">
+              {(sampleBox.sampleItems || []).map((item, idx) => (
+                <div key={item.name + idx} className="samples-mini-card">
+                  <div className="samples-mini-media">
+                    <img src={item.image} alt={item.name} loading="lazy" />
+                    <span className="samples-mini-weight">{item.weight}</span>
+                  </div>
+                  <div className="samples-mini-body">
+                    <span className="samples-mini-tag">Sample {idx + 1} &bull; {item.tag}</span>
+                    <h3 className="samples-mini-title">{item.name}</h3>
+                    <p className="samples-mini-notes">{item.notes}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        ) : category === 'combos' ? (
           <Suspense fallback={
             <div style={{ minHeight: '320px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <div style={{ width: '32px', height: '32px', border: '3px solid #C88A3E', borderTopColor: 'transparent', borderRadius: '50%', animation: 'spin 0.8s linear infinite' }} />
@@ -12629,7 +12986,7 @@ const App = () => {
   useEffect(() => {
     const handleHashChange = () => {
       const hash = window.location.hash.replace('#', '').toLowerCase();
-      const categoryHashes = ['coffee', 'tea', 'pepper', 'combos'];
+      const categoryHashes = ['coffee', 'tea', 'pepper', 'samples', 'combos'];
       const validPolicies = [
         'privacy-policy', 'refund-policy', 'terms-conditions', 'shipping-policy',
         'order', 'admin', 'commercial-partnership', 'partnership', 'wholesale'
@@ -12679,6 +13036,7 @@ const App = () => {
     const item = {
       id: `buynow-${product.id || product._id || Date.now()}-${weight}`,
       name: product.name,
+      category: product.category || 'coffee',
       price: Number(price) || 449,
       weight: weight,
       qty: qtyOverride || product.qty || 1,
@@ -12812,6 +13170,7 @@ const App = () => {
   const coffeeProducts = storeInventory.coffee || [];
   const teaProducts = storeInventory.tea || [];
   const pepperProducts = storeInventory.pepper || [];
+  const sampleProducts = storeInventory.samples || [];
   const comboProducts = storeInventory.combos || [];
 
   // Listen for inventory updates from AdminDashboard
@@ -13274,7 +13633,7 @@ const App = () => {
             onBack={() => { setCurrentPage('home'); window.location.hash = ''; window.scrollTo(0, 0); }}
           />
         </Suspense>
-      ) : ['coffee', 'tea', 'pepper', 'combos'].includes(currentPage) ? (
+      ) : ['coffee', 'tea', 'pepper', 'samples', 'combos'].includes(currentPage) ? (
         <CategoryPage
           category={currentPage}
           onBack={() => {
@@ -13289,6 +13648,7 @@ const App = () => {
           coffeeProducts={coffeeProducts}
           teaProducts={teaProducts}
           pepperProducts={pepperProducts}
+          sampleProducts={sampleProducts}
           wishlist={wishlist}
           onToggleWishlist={toggleWishlist}
           onAddToCart={handleAddToCart}
@@ -13378,6 +13738,50 @@ const App = () => {
                       </div>
                     </button>
                   ))}
+
+                  {/* 5th Featured Discovery Category Card: 6-in-1 Tasting Samples (₹599) */}
+                  <button
+                    type="button"
+                    className="estate-featured-samples"
+                    onClick={() => openCategoryPage('samples')}
+                  >
+                    <div className="estate-featured-samples-media">
+                      <img
+                        src="/assets/images/category_samples_showcase.webp"
+                        alt="Malenadu 6-in-1 Coffee and Tea Tasting Samples Box"
+                        loading="lazy"
+                      />
+                      <span className="estate-featured-price-pill">6 SAMPLES &bull; 600G PACK</span>
+                    </div>
+
+                    <div className="estate-featured-samples-body">
+                      <span className="estate-featured-tag">New Discovery Tasting Box</span>
+                      <h3 className="estate-featured-title">
+                        Samples — All 5 Coffees + Kelagur Tea
+                      </h3>
+                      <p className="estate-featured-desc">
+                        Taste every single-estate Malenadu coffee roast alongside Kelagur Garden Fresh tea in six 100g packs before buying 1kg.
+                      </p>
+
+                      <div className="estate-featured-chips">
+                        <span className="estate-featured-chip">5 &times; 100g Coffees</span>
+                        <span className="estate-featured-chip">1 &times; 100g Kelagur Tea</span>
+                        <span className="estate-featured-chip free-ka">FREE Delivery in Karnataka</span>
+                        <span className="estate-featured-chip">₹40 Other States</span>
+                      </div>
+
+                      <div className="estate-featured-footer">
+                        <div className="estate-featured-price-block">
+                          <span className="estate-featured-price">₹599</span>
+                          <span className="estate-featured-price-sub">6 &times; 100g Pack &bull; Incl. GST</span>
+                        </div>
+                        <span className="estate-featured-cta-pill">
+                          <span>Explore Sample Box</span>
+                          <ChevronRight size={16} strokeWidth={2.5} />
+                        </span>
+                      </div>
+                    </div>
+                  </button>
                 </div>
               </div>
             </div>

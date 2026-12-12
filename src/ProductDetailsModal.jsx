@@ -113,8 +113,9 @@ export const ProductDetailsModal = ({ product, isOpen, onClose, onAddToCart, onB
     window.open(`https://api.whatsapp.com/send?phone=918217623335&text=${text}`, '_blank');
   };
 
-  const isCoffee = product.category === 'coffee' || (!product.category && product.specs?.roast);
-  const isTea = product?.category === 'tea' || (product?.name || '').toLowerCase().includes('tea');
+  const isSample = product?.category === 'samples' || (product?.name || '').toLowerCase().includes('tasting box') || (product?.name || '').toLowerCase().includes('sample');
+  const isCoffee = !isSample && (product.category === 'coffee' || (!product.category && product.specs?.roast));
+  const isTea = !isSample && (product?.category === 'tea' || (product?.name || '').toLowerCase().includes('tea'));
   const isPepper = product.category === 'pepper';
   const isCombo = product.category === 'combos';
 
@@ -366,7 +367,7 @@ export const ProductDetailsModal = ({ product, isOpen, onClose, onAddToCart, onB
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '6px', flexWrap: 'wrap' }}>
                 <span style={{ fontSize: '0.74rem', textTransform: 'uppercase', letterSpacing: '1.5px', color: '#8c6239', fontWeight: 700 }}>
-                  {isCoffee ? 'Artisanal Single-Estate Filter Coffee' : isTea ? 'Garden Fresh Estate Tea' : isPepper ? 'Tellicherry Bold Whole Spice' : 'Signature Estate Pairing'}
+                  {isSample ? '6-in-1 Coffee & Tea Discovery Tasting Box' : isCoffee ? 'Artisanal Single-Estate Filter Coffee' : isTea ? 'Garden Fresh Estate Tea' : isPepper ? 'Tellicherry Bold Whole Spice' : 'Signature Estate Pairing'}
                 </span>
 
                 {product.badge && (
@@ -455,8 +456,29 @@ export const ProductDetailsModal = ({ product, isOpen, onClose, onAddToCart, onB
                     );
                   })}
                 </div>
-                {/* Dynamic 500g vs 1kg Shipping Tier Badge - Only for Coffee/Non-Tea */}
-                {!isTea ? (
+                {/* Dynamic Shipping Tier Badge */}
+                {isSample ? (
+                  <div style={{
+                    marginTop: '10px',
+                    padding: '8px 12px',
+                    borderRadius: '6px',
+                    background: '#f0fdf4',
+                    border: '1px solid #bbf7d0',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    flexWrap: 'wrap',
+                    gap: '6px',
+                    fontSize: '0.78rem'
+                  }}>
+                    <span style={{ color: '#15803d', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '6px' }}>
+                      <Truck size={14} color="#16a34a" /> FREE Delivery in Karnataka • ₹40 Extra for Other States
+                    </span>
+                    <span style={{ fontSize: '0.7rem', background: '#16a34a', color: '#fff', padding: '2px 7px', borderRadius: '4px', fontWeight: 700 }}>
+                      6 × 100G SAMPLE PACK
+                    </span>
+                  </div>
+                ) : !isTea ? (
                   <div style={{
                     marginTop: '10px',
                     padding: '7px 12px',
@@ -531,7 +553,7 @@ export const ProductDetailsModal = ({ product, isOpen, onClose, onAddToCart, onB
                   </span>
                 </div>
                 <div style={{ fontSize: '0.78rem', color: '#059669', fontWeight: 600, marginTop: '2px' }}>
-                  {isTea ? '✓ Inclusive of 5% GST • Garden Fresh Estate Harvest' : '✓ Inclusive of 5% GST • Fresh Batch-Roasted in Chikkamagaluru'}
+                  {isSample ? '✓ Inclusive of 5% GST • All 5 Coffee Varieties + Kelagur Tea (6 × 100g)' : isTea ? '✓ Inclusive of 5% GST • Garden Fresh Estate Harvest' : '✓ Inclusive of 5% GST • Fresh Batch-Roasted in Chikkamagaluru'}
                 </div>
               </div>
 
@@ -604,7 +626,7 @@ export const ProductDetailsModal = ({ product, isOpen, onClose, onAddToCart, onB
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '0.8rem', color: '#2C1810', fontWeight: 600 }}>
                 <Award size={16} color="#b45309" />
-                <span>{isTea ? 'Garden Fresh 4 x 250g Vacuum-Sealed Pouches (1kg)' : 'Multi-layer Aroma Pouch with 1-Way Freshness Valve'}</span>
+                <span>{isSample ? '6 Sealed 100g Tasting Pouches (5 Estate Coffees + 1 Kelagur Tea)' : isTea ? 'Garden Fresh 4 x 250g Vacuum-Sealed Pouches (1kg)' : 'Multi-layer Aroma Pouch with 1-Way Freshness Valve'}</span>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '0.8rem', color: '#2C1810', fontWeight: 600 }}>
                 <Truck size={16} color="#0284c7" />
