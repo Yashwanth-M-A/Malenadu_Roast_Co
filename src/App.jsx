@@ -13787,6 +13787,62 @@ const App = () => {
             </div>
           </section>
 
+          {/* ============================================================
+          BEST SELLING COFFEES SHOWCASE (All coffees except Highland Signature Reserve)
+         ============================================================ */}
+          {(() => {
+            const bestSellingCoffees = coffeeProducts.filter(p => {
+              const n = (p.name || '').toLowerCase();
+              return !n.includes('highland signature reserve') && String(p.id) !== '2';
+            });
+            if (bestSellingCoffees.length === 0) return null;
+
+            return (
+              <section id="bestsellers" className="section bestseller-coffee-section">
+                <div className="container">
+                  <div className="bestseller-header-wrap">
+                    <div className="bestseller-eyebrow">
+                      <div className="bestseller-eyebrow-line" />
+                      <span>Signature Estate Roasts</span>
+                      <div className="bestseller-eyebrow-line" />
+                    </div>
+                    <h2 className="section-title">Best Selling Coffees</h2>
+                    <p className="section-subtitle">
+                      Customer-favorite single-estate filter blends and whole beans from Chikkamagaluru — roasted fresh upon order.
+                    </p>
+                  </div>
+
+                  <div className={`products-grid ${bestSellingCoffees.length === 1 ? 'single-item' : ''}`}>
+                    {bestSellingCoffees.map(product => (
+                      <ProductCard
+                        key={product.id}
+                        product={product}
+                        onAddToCart={handleAddToCart}
+                        onBuyNow={handleBuyNow}
+                        isWishlisted={wishlist.some(w => w.id === product.id)}
+                        onToggleWishlist={toggleWishlist}
+                        onImageClick={setFullscreenImage}
+                        onOpenDetails={setActiveDetailsProduct}
+                        onShareProduct={handleShareProduct}
+                      />
+                    ))}
+                  </div>
+
+                  <div className="bestseller-footer-action">
+                    <button
+                      type="button"
+                      className="bestseller-view-all-btn"
+                      onClick={() => openCategoryPage('coffee')}
+                    >
+                      <span>Explore All 5 Coffee Varieties</span>
+                      <ChevronRight size={17} strokeWidth={2.5} />
+                    </button>
+                  </div>
+                </div>
+              </section>
+            );
+          })()}
+
           {/* ——— Wholesale Roastery Supply & Cafe Partnerships Teaser Card ——— */}
           <CommercialPartnershipTeaser
             onOpenPartnership={() => {

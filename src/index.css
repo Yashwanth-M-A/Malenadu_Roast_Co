@@ -3673,6 +3673,87 @@ button { cursor: pointer; font-family: var(--font-sans); border: none; outline: 
 }
 
 /* ============================================================
+   BEST SELLING COFFEES SHOWCASE SECTION
+   ============================================================ */
+.bestseller-coffee-section {
+  background: linear-gradient(180deg, #FAF7F2 0%, #F4ECE0 100%);
+  border-top: 1px solid rgba(200, 147, 90, 0.22);
+  padding: clamp(2.4rem, 4.5vw, 3.8rem) 0;
+  position: relative;
+}
+
+.bestseller-header-wrap {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 2.2rem auto;
+}
+
+.bestseller-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 0.65rem;
+}
+
+.bestseller-eyebrow-line {
+  width: 28px;
+  height: 1.5px;
+  background: #C8935A;
+}
+
+.bestseller-eyebrow span {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #8C6239;
+}
+
+.bestseller-footer-action {
+  display: flex;
+  justify-content: center;
+  margin-top: 2.25rem;
+}
+
+.bestseller-view-all-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.85rem 1.75rem;
+  border-radius: 999px;
+  background: #18110C;
+  color: #E8CA80;
+  border: 1.5px solid #C8935A;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(24, 17, 12, 0.16);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.bestseller-view-all-btn:hover {
+  transform: translateY(-2px);
+  background: #2C1B12;
+  box-shadow: 0 14px 30px rgba(24, 17, 12, 0.24);
+}
+
+@media (max-width: 640px) {
+  .bestseller-coffee-section {
+    padding: 2rem 0 2.5rem 0;
+  }
+  .bestseller-header-wrap {
+    margin-bottom: 1.5rem;
+  }
+  .bestseller-footer-action {
+    margin-top: 1.65rem;
+  }
+}
+
+/* ============================================================
    ARAKU-STYLE PILL CATEGORY SELECTOR & MOBILE STOREFRONT POLISH
    ============================================================ */
 .araku-category-pill-wrapper {
