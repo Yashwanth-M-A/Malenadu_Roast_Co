@@ -13177,67 +13177,89 @@ const App = () => {
             <span id="combos" style={{ position: 'absolute', top: '-90px' }} />
 
             <div className="container">
-              {/* Blue Tokai Style Circular Category Navigation */}
-              <div className="blue-tokai-category-nav" role="tablist" aria-label="Product Categories">
-                {[
-                  {
-                    id: 'coffee',
-                    label: 'Coffee',
-                    image: '/assets/images/category_coffee_v3.webp',
-                    sub: '5 Estate Blends'
-                  },
-                  {
-                    id: 'tea',
-                    label: 'Tea',
-                    image: '/assets/images/category_tea_v1.webp',
-                    sub: 'Garden Fresh Tea'
-                  },
-                  {
-                    id: 'pepper',
-                    label: 'Pepper',
-                    image: '/assets/images/category_pepper_v3.webp',
-                    sub: 'Handpicked Whole Spices'
-                  },
-                  {
-                    id: 'combos',
-                    label: 'Combos',
-                    image: '/assets/images/category_combos_v5.webp',
-                    sub: 'Build Your Combo'
-                  }
-                ].map(cat => {
-                  const isActive = activeCategory === cat.id;
-                  return (
-                    <button
-                      key={cat.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={isActive}
-                      className={`blue-tokai-circle-item cat-${cat.id} ${isActive ? 'active' : ''}`}
-                      onClick={() => {
-                        setActiveCategory(cat.id);
-                        if (window.history.pushState) {
-                          window.history.pushState(null, null, '#' + cat.id);
-                        }
-                      }}
-                    >
-                      <div className="blue-tokai-circle-thumb-wrap">
-                        {isActive && <PowderSprinkleEffect type={cat.id} />}
-                        <div className={`blue-tokai-circle-thumb ${cat.id === 'combos' ? 'combo-thumb' : ''}`}>
+              {/* Editorial 2x2 Category Showcase Grid */}
+              <div className="estate-category-showcase-wrap">
+                <div className="estate-category-showcase-header">
+                  <div className="estate-category-eyebrow">
+                    <span>Estate Harvest Collections</span>
+                  </div>
+                  <h2 className="estate-category-heading">Explore What We Craft &amp; Harvest</h2>
+                </div>
+
+                <div className="estate-category-grid" role="tablist" aria-label="Product Categories">
+                  {[
+                    {
+                      id: 'coffee',
+                      label: 'Premium Coffee',
+                      image: '/assets/images/category_card_coffee.webp',
+                      sub: 'Explore all five estate varieties'
+                    },
+                    {
+                      id: 'tea',
+                      label: 'Premium Tea',
+                      image: '/assets/images/category_card_tea.webp',
+                      sub: 'Explore Kelagur Garden Fresh tea'
+                    },
+                    {
+                      id: 'pepper',
+                      label: 'Black Pepper',
+                      image: '/assets/images/category_card_pepper.webp',
+                      sub: 'Explore our handpicked estate pepper'
+                    },
+                    {
+                      id: 'combos',
+                      label: 'Exclusive Combos',
+                      image: '/assets/images/category_card_combos.webp',
+                      sub: 'Coffee and spice combinations'
+                    }
+                  ].map(cat => {
+                    const isActive = activeCategory === cat.id;
+                    return (
+                      <button
+                        key={cat.id}
+                        type="button"
+                        role="tab"
+                        aria-selected={isActive}
+                        className={`estate-category-card cat-${cat.id} ${isActive ? 'active' : ''}`}
+                        onClick={() => {
+                          setActiveCategory(cat.id);
+                          if (window.history.pushState) {
+                            window.history.pushState(null, null, '#' + cat.id);
+                          }
+                          const targetEl = document.getElementById('store-collection-results');
+                          if (targetEl) {
+                            setTimeout(() => {
+                              targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                            }, 60);
+                          }
+                        }}
+                      >
+                        <div className="estate-category-media">
                           <img src={cat.image} alt={cat.label} loading="lazy" />
+                          {isActive && (
+                            <span className="estate-category-badge">
+                              <Check size={12} strokeWidth={3} />
+                              <span>Viewing</span>
+                            </span>
+                          )}
                         </div>
-                      </div>
-                      <div className="blue-tokai-circle-label">
-                        <span>{cat.label}</span>
-                        <span className="blue-tokai-circle-sub">{cat.sub}</span>
-                        {isActive && <div className="blue-tokai-active-indicator" />}
-                      </div>
-                    </button>
-                  );
-                })}
+                        <div className="estate-category-meta">
+                          <div className="estate-category-text">
+                            <span className="estate-category-title">{cat.label}</span>
+                            <span className="estate-category-sub">{cat.sub}</span>
+                          </div>
+                          <span className="estate-category-cta" aria-hidden="true">
+                            <ChevronRight size={17} strokeWidth={2.5} />
+                          </span>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
 
               {/* Dynamic Section Heading */}
-              <div className="section-head text-center" style={{ marginBottom: '1.4rem' }}>
+              <div id="store-collection-results" className="section-head text-center" style={{ marginBottom: '1.4rem', scrollMarginTop: '95px' }}>
                 <h2 className="section-title">
                   {activeCategory === 'coffee' && 'Malenadu Premium Coffee Collection'}
                   {activeCategory === 'tea' && 'Kelagur Garden Fresh Tea Collection'}
