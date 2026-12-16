@@ -13861,8 +13861,9 @@ const App = () => {
                           <span className="estate-category-title">{cat.label}</span>
                           <span className="estate-category-sub">{cat.sub}</span>
                         </div>
-                        <span className="estate-category-cta" aria-hidden="true">
-                          <ChevronRight size={17} strokeWidth={2.5} />
+                        <span className="estate-category-cta">
+                          <span>Collections</span>
+                          <ChevronRight size={15} strokeWidth={2.5} />
                         </span>
                       </div>
                     </button>

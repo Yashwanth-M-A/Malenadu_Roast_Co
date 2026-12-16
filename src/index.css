@@ -3054,7 +3054,7 @@ button { cursor: pointer; font-family: var(--font-sans); border: none; outline: 
 
 .estate-category-meta {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
   padding: 0.85rem 0.25rem 0.15rem 0.25rem;
@@ -3093,22 +3093,27 @@ button { cursor: pointer; font-family: var(--font-sans); border: none; outline: 
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 4px;
   flex-shrink: 0;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: #F0E6D6;
-  color: #5A2E17;
-  border: 1px solid rgba(140, 98, 57, 0.25);
-  margin-top: 2px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: #18110C;
+  color: #E8CA80;
+  border: 1px solid #C8935A;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(24, 17, 12, 0.14);
   transition: all 0.25s ease;
 }
 
 .estate-category-card:hover .estate-category-cta,
 .estate-category-card.active .estate-category-cta {
-  background: #18110C;
-  color: #E8CA80;
-  border-color: #C8935A;
+  background: linear-gradient(135deg, #C8935A 0%, #E8CA80 100%);
+  color: #18110C;
+  border-color: #18110C;
   transform: translateX(2px);
 }
 
@@ -3156,13 +3161,13 @@ button { cursor: pointer; font-family: var(--font-sans); border: none; outline: 
     line-height: 1.35;
   }
   .estate-category-cta {
-    width: 32px;
-    height: 32px;
-    margin-top: 2px;
+    padding: 6px 12px;
+    font-size: 0.75rem;
+    gap: 3px;
   }
   .estate-category-cta svg {
-    width: 16px;
-    height: 16px;
+    width: 14px;
+    height: 14px;
   }
 }
 
