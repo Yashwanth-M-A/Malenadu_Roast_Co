@@ -2970,18 +2970,26 @@ button { cursor: pointer; font-family: var(--font-sans); border: none; outline: 
 .estate-category-card {
   display: flex;
   flex-direction: column;
-  background: transparent;
-  border: none;
-  padding: 0;
+  background: #FFFFFF;
+  border: 2px solid #111111;
+  border-radius: 18px;
+  padding: 0.75rem 0.75rem 0.95rem 0.75rem;
   margin: 0;
   text-align: left;
   cursor: pointer;
   outline: none;
   width: 100%;
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 8px 22px rgba(17, 17, 17, 0.08);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
-.estate-category-card:focus-visible .estate-category-media {
+.estate-category-card:hover {
+  transform: translateY(-4px);
+  border-color: #000000;
+  box-shadow: 0 16px 34px rgba(17, 17, 17, 0.16);
+}
+
+.estate-category-card:focus-visible {
   outline: 3px solid #C8935A;
   outline-offset: 3px;
 }
@@ -2990,12 +2998,11 @@ button { cursor: pointer; font-family: var(--font-sans); border: none; outline: 
   position: relative;
   width: 100%;
   aspect-ratio: 4 / 3;
-  border-radius: 16px;
+  border-radius: 12px;
   overflow: hidden;
   background: #EFE7DA;
-  border: 1.5px solid rgba(140, 98, 57, 0.18);
-  box-shadow: 0 10px 26px rgba(24, 17, 12, 0.08);
-  transition: border-color 0.28s ease, box-shadow 0.28s ease, transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+  border: 1.5px solid rgba(17, 17, 17, 0.22);
+  transition: border-color 0.28s ease;
 }
 
 .estate-category-media img {
@@ -3007,9 +3014,7 @@ button { cursor: pointer; font-family: var(--font-sans); border: none; outline: 
 }
 
 .estate-category-card:hover .estate-category-media {
-  transform: translateY(-4px);
-  border-color: rgba(200, 147, 90, 0.75);
-  box-shadow: 0 18px 36px rgba(24, 17, 12, 0.14);
+  border-color: #111111;
 }
 
 .estate-category-card:hover .estate-category-media img {
@@ -3125,8 +3130,12 @@ button { cursor: pointer; font-family: var(--font-sans); border: none; outline: 
     grid-template-columns: 1fr;
     gap: 1.45rem;
   }
+  .estate-category-card {
+    padding: 0.65rem 0.65rem 0.85rem 0.65rem;
+    border-radius: 16px;
+  }
   .estate-category-media {
-    border-radius: 14px;
+    border-radius: 11px;
   }
   .estate-category-badge {
     top: 10px;
@@ -3283,7 +3292,7 @@ button { cursor: pointer; font-family: var(--font-sans); border: none; outline: 
   gap: 2rem;
   align-items: center;
   background: linear-gradient(135deg, #18110C 0%, #261911 58%, #342116 100%);
-  border: 1.5px solid rgba(200, 147, 90, 0.48);
+  border: 2px solid #000000;
   border-radius: 20px;
   padding: 1.5rem;
   box-shadow: 0 20px 44px rgba(24, 17, 12, 0.22);
