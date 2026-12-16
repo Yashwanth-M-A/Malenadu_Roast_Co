@@ -664,6 +664,57 @@ const Hero = ({ onOrderNow, onSelectCategory }) => {
             variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.14 } } }}
             style={{ maxWidth: '700px' }}
           >
+            {/* Christmas & New Year 30% OFF Pamphlet Offer Banner */}
+            <motion.button
+              type="button"
+              variants={{ hidden: { opacity: 0, y: -14 }, visible: { opacity: 1, y: 0, transition: { duration: 0.55, ease: 'easeOut' } } }}
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              onClick={() => {
+                const el = document.getElementById('bestsellers') || document.getElementById('products');
+                if (el) el.scrollIntoView({ behavior: 'smooth' });
+              }}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                flexWrap: 'wrap',
+                gap: '10px',
+                background: 'linear-gradient(135deg, rgba(16, 56, 32, 0.94) 0%, rgba(11, 38, 22, 0.96) 100%)',
+                border: '1.5px solid #E8CA80',
+                borderRadius: '999px',
+                padding: '6px 14px 6px 6px',
+                marginBottom: '1.35rem',
+                cursor: 'pointer',
+                boxShadow: '0 8px 24px rgba(0, 0, 0, 0.35), 0 0 18px rgba(232, 202, 128, 0.22)',
+                textAlign: 'left',
+                maxWidth: '100%'
+              }}
+            >
+              <span style={{
+                background: 'linear-gradient(135deg, #E8CA80 0%, #C8935A 100%)',
+                color: '#18110C',
+                fontWeight: 900,
+                fontSize: isMobile ? '0.78rem' : '0.84rem',
+                letterSpacing: '0.6px',
+                padding: '4px 12px',
+                borderRadius: '999px',
+                fontFamily: 'Inter, sans-serif',
+                whiteSpace: 'nowrap'
+              }}>
+                30% OFF
+              </span>
+              <span style={{
+                color: '#FAF7F2',
+                fontSize: isMobile ? '0.76rem' : '0.84rem',
+                fontWeight: 700,
+                letterSpacing: '0.3px',
+                fontFamily: 'Inter, sans-serif',
+                lineHeight: 1.3
+              }}>
+                Christmas &amp; New Year Special Offer &bull; Applied Sitewide
+              </span>
+            </motion.button>
+
             {/* Eyebrow line */}
             <motion.div
               variants={{ hidden: { opacity: 0, x: -40 }, visible: { opacity: 1, x: 0, transition: { duration: 0.7, ease: 'easeOut' } } }}
@@ -998,7 +1049,7 @@ const ProductCard = ({ product, onBuyNow, hideBuyNow, onAddToCart, onImageClick,
   const currentImage = allImages[imgIndex] || allImages[0];
   const currentPrice = selectedVariant ? selectedVariant.price : product.price;
   const currentWeight = selectedVariant ? selectedVariant.weight : (product.weight || '500g');
-  const anchorPrice = Math.round(Number(currentPrice) * 1.30);
+  const anchorPrice = Math.round(Number(currentPrice) / 0.70);
 
   const handleDirectAddToCart = (e) => {
     if (e) e.stopPropagation();
@@ -1531,15 +1582,16 @@ const ProductCard = ({ product, onBuyNow, hideBuyNow, onAddToCart, onImageClick,
               </div>
 
               <span style={{
-                fontSize: '0.72rem',
-                color: '#15803D',
-                fontWeight: 700,
-                background: '#F0FDF4',
-                border: '1px solid #DCFCE7',
-                padding: '2px 8px',
-                borderRadius: '4px'
+                fontSize: '0.74rem',
+                color: '#E8CA80',
+                fontWeight: 800,
+                background: '#14532D',
+                border: '1px solid #C8935A',
+                padding: '3px 9px',
+                borderRadius: '6px',
+                letterSpacing: '0.4px'
               }}>
-                Save 30%
+                30% OFF
               </span>
             </div>
 
@@ -10118,6 +10170,10 @@ const CheckoutModal = ({
                         <span>-₹{discountAmount}</span>
                       </div>
                     )}
+                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.74rem', color: '#14532D', fontWeight: 700, marginBottom: 4, background: '#DCFCE7', border: '1px solid #86EFAC', padding: '4px 8px', borderRadius: '4px' }}>
+                      <span>Christmas &amp; New Year Offer (30% OFF MRP):</span>
+                      <span>Already Applied</span>
+                    </div>
                     <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.74rem', color: '#059669', marginBottom: 4, background: '#f0fdf4', padding: '3px 8px', borderRadius: '4px' }}>
                       <span>Inbuilt 5% GST (Taxable: ₹{taxableValue} + GST: ₹{gstAmount}):</span>
                       <span style={{ fontWeight: 600 }}>₹{gstAmount} (Included)</span>
@@ -10226,6 +10282,33 @@ const PromotionalCarousel = () => {
   const [isPaused, setIsPaused] = useState(false);
 
   const slides = [
+    {
+      id: 'festive-30-off',
+      layout: 'text-left',
+      tag: 'CHRISTMAS & NEW YEAR SPECIAL OFFER',
+      hasTagIcon: false,
+      titleLine1: 'Flat 30% OFF',
+      titleLine2: 'Best Filter Coffee & Tea',
+      italicAccent: 'Festive Offer Prices Already Applied',
+      italicColor: '#113822',
+      desc: 'Welcome from our Chikkamagaluru festive showcase! Enjoy flat 30% OFF already reflected across our estate filter coffees, Kelagur Garden Fresh tea, black pepper, and 6-in-1 tasting boxes.',
+      btnText: 'Shop 30% OFF Collection',
+      btnClass: 'btn-slide-1',
+      link: '#bestsellers',
+      cardImg: '/assets/images/category_samples_showcase.webp',
+      cardImgStyle: {
+        mixBlendMode: 'normal',
+        borderRadius: '22px',
+        boxShadow: '0 20px 45px rgba(17, 56, 34, 0.24)',
+        border: '3px solid rgba(232, 202, 128, 0.85)',
+        maxHeight: 'clamp(320px, 32vw, 440px)',
+        width: 'auto',
+        objectFit: 'cover'
+      },
+      bgGradient: 'linear-gradient(135deg, #F3F8F4 0%, #E7F1EA 50%, #D9EAE0 100%)',
+      waveColor: '#113822',
+      hasFairyLights: true
+    },
     {
       id: 'fresh-roasts-sale',
       layout: 'text-left',
@@ -11099,6 +11182,24 @@ const CategoryPage = ({
         </div>
 
         <div className="category-page-hero">
+          <div style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '8px',
+            background: '#14532D',
+            color: '#FAF7F2',
+            border: '1px solid #C8935A',
+            borderRadius: '999px',
+            padding: '4px 12px 4px 4px',
+            fontSize: '0.74rem',
+            fontWeight: 700,
+            marginBottom: '0.75rem'
+          }}>
+            <span style={{ background: '#E8CA80', color: '#18110C', padding: '2px 8px', borderRadius: '999px', fontWeight: 900 }}>
+              30% OFF
+            </span>
+            <span>Christmas &amp; New Year Offer Applied</span>
+          </div>
           <span className="category-page-eyebrow">{meta.eyebrow}</span>
           <h1 className="section-title">{meta.title}</h1>
           <p className="section-subtitle">{meta.subtitle}</p>
@@ -11295,9 +11396,15 @@ const CategoryPage = ({
                 }}>
                   <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px', marginBottom: '0.85rem' }}>
                     <div>
-                      <div style={{ display: 'flex', alignItems: 'baseline', gap: '10px' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
                         <span style={{ fontFamily: 'Georgia, serif', fontSize: '2rem', fontWeight: 800, color: '#18110C' }}>
                           ₹{sampleRegionPreview === 'karnataka' ? '599' : '639'}
+                        </span>
+                        <span style={{ fontSize: '0.92rem', color: '#94A3B8', textDecoration: 'line-through' }}>
+                          ₹{sampleRegionPreview === 'karnataka' ? '856' : '896'}
+                        </span>
+                        <span style={{ background: '#14532D', color: '#E8CA80', border: '1px solid #C8935A', padding: '2px 8px', borderRadius: '6px', fontSize: '0.72rem', fontWeight: 800 }}>
+                          30% OFF APPLIED
                         </span>
                         <span style={{ fontSize: '0.84rem', color: '#6B584C', fontWeight: 600 }}>
                           {sampleRegionPreview === 'karnataka' ? '(₹599 + FREE KA Delivery)' : '(₹599 Pack + ₹40 Other State Delivery)'}
@@ -13685,6 +13792,25 @@ const App = () => {
             <div className="container">
               <div className="estate-category-showcase-wrap" style={{ marginBottom: 0 }}>
                 <div className="estate-category-showcase-header">
+                  <div style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '8px',
+                    background: '#14532D',
+                    color: '#FAF7F2',
+                    border: '1px solid #C8935A',
+                    borderRadius: '999px',
+                    padding: '5px 14px 5px 5px',
+                    fontSize: '0.76rem',
+                    fontWeight: 700,
+                    marginBottom: '0.8rem',
+                    boxShadow: '0 6px 16px rgba(20, 83, 45, 0.16)'
+                  }}>
+                    <span style={{ background: '#E8CA80', color: '#18110C', padding: '3px 10px', borderRadius: '999px', fontWeight: 900, letterSpacing: '0.4px' }}>
+                      30% OFF
+                    </span>
+                    <span>Christmas &amp; New Year Offer • Already Applied to Prices</span>
+                  </div>
                   <div className="estate-category-eyebrow">
                     <span>Estate Harvest Collections</span>
                   </div>
@@ -13773,6 +13899,8 @@ const App = () => {
                       <div className="estate-featured-footer">
                         <div className="estate-featured-price-block">
                           <span className="estate-featured-price">₹599</span>
+                          <span style={{ fontSize: '0.9rem', color: 'rgba(250, 247, 242, 0.55)', textDecoration: 'line-through', fontWeight: 600 }}>₹856</span>
+                          <span style={{ background: '#16A34A', color: '#FFFFFF', padding: '2px 8px', borderRadius: '6px', fontSize: '0.7rem', fontWeight: 800 }}>30% OFF</span>
                           <span className="estate-featured-price-sub">6 &times; 100g Pack &bull; Incl. GST</span>
                         </div>
                         <span className="estate-featured-cta-pill">
@@ -13803,7 +13931,7 @@ const App = () => {
                   <div className="bestseller-header-wrap">
                     <div className="bestseller-eyebrow">
                       <div className="bestseller-eyebrow-line" />
-                      <span>Signature Estate Roasts</span>
+                      <span>Signature Estate Roasts &bull; 30% OFF Applied</span>
                       <div className="bestseller-eyebrow-line" />
                     </div>
                     <h2 className="section-title">Best Selling Coffees</h2>

@@ -73,7 +73,7 @@ export const ProductDetailsModal = ({ product, isOpen, onClose, onAddToCart, onB
   const currentImage = allImages[activeImageIndex] || allImages[0];
   const currentPrice = selectedVariant ? selectedVariant.price : product.price;
   const currentWeight = selectedVariant ? selectedVariant.weight : (product.weight || '500g');
-  const anchorPrice = Math.round(Number(currentPrice) * 1.30);
+  const anchorPrice = Math.round(Number(currentPrice) / 0.70);
 
   const handleAddToCartClick = () => {
     if (onAddToCart) {
@@ -548,8 +548,8 @@ export const ProductDetailsModal = ({ product, isOpen, onClose, onAddToCart, onB
                   <span style={{ fontSize: '0.95rem', color: '#94a3b8', textDecoration: 'line-through' }}>
                     ₹{anchorPrice}
                   </span>
-                  <span style={{ background: '#dcfce7', color: '#15803d', fontSize: '0.75rem', fontWeight: 700, padding: '2px 8px', borderRadius: '4px' }}>
-                    30% SAVINGS
+                  <span style={{ background: '#14532D', color: '#E8CA80', border: '1px solid #C8935A', fontSize: '0.74rem', fontWeight: 800, padding: '3px 9px', borderRadius: '6px', letterSpacing: '0.4px' }}>
+                    30% OFF (FESTIVE OFFER)
                   </span>
                 </div>
                 <div style={{ fontSize: '0.78rem', color: '#059669', fontWeight: 600, marginTop: '2px' }}>
